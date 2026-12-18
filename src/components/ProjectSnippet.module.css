@@ -195,3 +195,25 @@
     position: relative;
   }
 }
+
+.snippetImage {
+  display: block;
+  width: 100%;
+  height: 120px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: top center;
+  image-rendering: auto;
+  border: 2px solid var(--c-accent);
+  margin-bottom: 1rem;
+}
+
+/* With a thumbnail the square card is too short; let it grow instead. */
+.withImage {
+  aspect-ratio: auto;
+}
+
+/* Tags can wrap onto several lines; don't let them overflow up into the text. */
+.withImage .snippetActions {
+  height: auto;
+}

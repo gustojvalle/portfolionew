@@ -7,12 +7,23 @@ export interface Props {
   technologies: string[];
   liveUrl?: string;
   codeUrl?: string;
+  imageSrc?: string;
 }
 
-const { title, description, technologies, liveUrl, codeUrl } = Astro.props;
+const { title, description, technologies, liveUrl, codeUrl, imageSrc } = Astro.props;
 ---
 
-<div class={styles.projectSnippet}>
+<div class={`${styles.projectSnippet} ${imageSrc ? styles.withImage : ''}`}>
+  {imageSrc && (
+    <img
+      class={styles.snippetImage}
+      src={imageSrc}
+      alt={`${title} screenshot`}
+      loading="lazy"
+      decoding="async"
+      onerror="this.remove()"
+    />
+  )}
   <div class={styles.snippetContent}>
     <h4>{title}</h4>
     <p>{description}</p>

@@ -38,6 +38,7 @@ const portfolioIsEmpty = projects.length === 0;
             codeUrl={featuredProject.code_url}
             featured={true}
             imageAlt={`${featuredProject.title} Screenshot`}
+            imageSrc={featuredProject.image_path}
           />
         )}
 
@@ -51,6 +52,7 @@ const portfolioIsEmpty = projects.length === 0;
             codeUrl={project.code_url}
             featured={false}
             imageAlt={`${project.title} Screenshot`}
+            imageSrc={project.image_path}
           />
         ))}
       </div>

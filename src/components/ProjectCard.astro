@@ -7,14 +7,25 @@ export interface Props {
   codeUrl?: string;
   featured?: boolean;
   imageAlt?: string;
+  imageSrc?: string;
 }
 
-const { title, description, technologies, liveUrl, codeUrl, featured = false, imageAlt = title } = Astro.props;
+const { title, description, technologies, liveUrl, codeUrl, featured = false, imageAlt = title, imageSrc } = Astro.props;
 ---
 
 <div class="project-card">
   <div class="project-image">
     <div class="placeholder-project">{imageAlt}</div>
+    {imageSrc && (
+      <img
+        class="project-img"
+        src={imageSrc}
+        alt={imageAlt}
+        loading="lazy"
+        decoding="async"
+        onerror="this.remove()"
+      />
+    )}
   </div>
   <div class="project-content">
     <h3>{title}</h3>
@@ -70,6 +81,17 @@ const { title, description, technologies, liveUrl, codeUrl, featured = false, im
     box-shadow: 
       inset 4px 4px 8px rgba(0, 0, 0, 0.6),
       inset -2px -2px 4px rgba(var(--c-info-rgb), 0.3);
+  }
+
+  .project-img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    image-rendering: auto;
   }
 
   .placeholder-project {
