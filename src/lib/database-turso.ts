@@ -25,21 +25,56 @@ function env(key: string): string | undefined {
   return process.env[key] ?? meta?.[key];
 }
 
-let _client: Client | null = null;
-function getClient(): Client {
-  if (_client) return _client;
+function resolveConfig(): { url: string; authToken?: string } | null {
   const url = env('TURSO_DATABASE_URL');
   const authToken = env('TURSO_AUTH_TOKEN');
-  _client = url
-    ? createClient({ url, authToken })
-    : createClient({ url: 'file:portfolio.db' });
+  if (url) return { url, authToken };
+  // No Turso configured. Fall back to a local file ONLY in local dev —
+  // Vercel's serverless filesystem is read-only, so a file: DB crashes there.
+  if (env('VERCEL')) return null;
+  return { url: 'file:portfolio.db' };
+}
+
+let _client: Client | null = null;
+let _clientResolved = false;
+function getClient(): Client | null {
+  if (_clientResolved) return _client;
+  _clientResolved = true;
+  const cfg = resolveConfig();
+  _client = cfg ? createClient(cfg) : null;
   return _client;
+}
+
+function requireClient(): Client {
+  const client = getClient();
+  if (!client) {
+    throw new Error(
+      'Database not configured: set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN'
+    );
+  }
+  return client;
+}
+
+// Run a read, returning `fallback` if the DB is unconfigured or the query
+// fails — so public pages never 500 on a storage problem.
+async function read<T>(fn: (client: Client) => Promise<T>, fallback: T): Promise<T> {
+  const client = getClient();
+  if (!client) return fallback;
+  try {
+    await ensureSchema();
+    return await fn(client);
+  } catch (err) {
+    console.error('Database read failed:', err);
+    return fallback;
+  }
 }
 
 let _schemaReady: Promise<void> | null = null;
 function ensureSchema(): Promise<void> {
+  const client = getClient();
+  if (!client) return Promise.resolve();
   if (!_schemaReady) {
-    _schemaReady = getClient()
+    _schemaReady = client
       .execute(`
         CREATE TABLE IF NOT EXISTS projects (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -79,35 +114,39 @@ function mapRow(row: Record<string, unknown>): Project {
 }
 
 export const projectDB = {
-  async getAll(): Promise<Project[]> {
-    await ensureSchema();
-    const rs = await getClient().execute(
-      'SELECT * FROM projects ORDER BY featured DESC, created_at DESC'
-    );
-    return rs.rows.map((r) => mapRow(r as unknown as Record<string, unknown>));
+  getAll(): Promise<Project[]> {
+    return read(async (client) => {
+      const rs = await client.execute(
+        'SELECT * FROM projects ORDER BY featured DESC, created_at DESC'
+      );
+      return rs.rows.map((r) => mapRow(r as unknown as Record<string, unknown>));
+    }, [] as Project[]);
   },
 
-  async getById(id: number): Promise<Project | null> {
-    await ensureSchema();
-    const rs = await getClient().execute({
-      sql: 'SELECT * FROM projects WHERE id = ?',
-      args: [id],
-    });
-    const row = rs.rows[0];
-    return row ? mapRow(row as unknown as Record<string, unknown>) : null;
+  getById(id: number): Promise<Project | null> {
+    return read(async (client) => {
+      const rs = await client.execute({
+        sql: 'SELECT * FROM projects WHERE id = ?',
+        args: [id],
+      });
+      const row = rs.rows[0];
+      return row ? mapRow(row as unknown as Record<string, unknown>) : null;
+    }, null);
   },
 
-  async getFeatured(): Promise<Project[]> {
-    await ensureSchema();
-    const rs = await getClient().execute(
-      'SELECT * FROM projects WHERE featured = 1 ORDER BY created_at DESC'
-    );
-    return rs.rows.map((r) => mapRow(r as unknown as Record<string, unknown>));
+  getFeatured(): Promise<Project[]> {
+    return read(async (client) => {
+      const rs = await client.execute(
+        'SELECT * FROM projects WHERE featured = 1 ORDER BY created_at DESC'
+      );
+      return rs.rows.map((r) => mapRow(r as unknown as Record<string, unknown>));
+    }, [] as Project[]);
   },
 
   async create(project: Omit<Project, 'id' | 'created_at' | 'updated_at'>): Promise<number> {
+    const client = requireClient();
     await ensureSchema();
-    const rs = await getClient().execute({
+    const rs = await client.execute({
       sql: `INSERT INTO projects (title, description, technologies, live_url, code_url, featured, image_path)
             VALUES (?, ?, ?, ?, ?, ?, ?)`,
       args: [
@@ -127,8 +166,9 @@ export const projectDB = {
     id: number,
     project: Omit<Project, 'id' | 'created_at' | 'updated_at'>
   ): Promise<boolean> {
+    const client = requireClient();
     await ensureSchema();
-    const rs = await getClient().execute({
+    const rs = await client.execute({
       sql: `UPDATE projects
             SET title = ?, description = ?, technologies = ?, live_url = ?, code_url = ?,
                 featured = ?, image_path = ?, updated_at = CURRENT_TIMESTAMP
@@ -148,23 +188,25 @@ export const projectDB = {
   },
 
   async delete(id: number): Promise<boolean> {
+    const client = requireClient();
     await ensureSchema();
-    const rs = await getClient().execute({
+    const rs = await client.execute({
       sql: 'DELETE FROM projects WHERE id = ?',
       args: [id],
     });
     return rs.rowsAffected > 0;
   },
 
-  async getStats(): Promise<{ total: number; featured: number }> {
-    await ensureSchema();
-    const rs = await getClient().execute(
-      'SELECT COUNT(*) AS total, SUM(CASE WHEN featured = 1 THEN 1 ELSE 0 END) AS featured FROM projects'
-    );
-    const row = rs.rows[0] as unknown as Record<string, unknown>;
-    return {
-      total: Number(row?.total ?? 0),
-      featured: Number(row?.featured ?? 0),
-    };
+  getStats(): Promise<{ total: number; featured: number }> {
+    return read(async (client) => {
+      const rs = await client.execute(
+        'SELECT COUNT(*) AS total, SUM(CASE WHEN featured = 1 THEN 1 ELSE 0 END) AS featured FROM projects'
+      );
+      const row = rs.rows[0] as unknown as Record<string, unknown>;
+      return {
+        total: Number(row?.total ?? 0),
+        featured: Number(row?.featured ?? 0),
+      };
+    }, { total: 0, featured: 0 });
   },
 };
