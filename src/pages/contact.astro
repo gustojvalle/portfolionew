@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Button from '../components/Button.astro';
+import FormField from '../components/FormField.astro';
+import styles from './_contact.module.css';
+import { config } from '../lib/config';
+
+const contactConfig = config.contact;
+const siteInfo = config.site;
+---
+
+<script src="../scripts/contact.ts"></script>
+
+<Layout title={`Contact - ${siteInfo.title}`}>
+  <PageHeader title={contactConfig.title} subtitle={contactConfig.subtitle} />
+
+  <div class={styles.contactContent}>
+    <div class={styles.contactFormSection}>
+      <h2>{contactConfig.form.title}</h2>
+      <form class={styles.contactForm} action="#" method="POST">
+        <div class={styles.formRow}>
+          <div class={styles.formGroup}>
+            <label for="name">Name *</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class={styles.formGroup}>
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+        </div>
+        
+        <div class={styles.formGroup}>
+          <label for="subject">Subject *</label>
+          <input type="text" id="subject" name="subject" required>
+        </div>
+        
+        <div class={styles.formGroup}>
+          <label for="project-type">Project Type</label>
+          <select id="project-type" name="project-type">
+            <option value="">Select project type</option>
+            <option value="web-development">Web Development</option>
+            <option value="mobile-app">Mobile App</option>
+            <option value="ui-ux-design">UI/UX Design</option>
+            <option value="consulting">Consulting</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        
+        <div class={styles.formGroup}>
+          <label for="budget">Budget Range</label>
+          <select id="budget" name="budget">
+            <option value="">Select budget range</option>
+            <option value="under-5k">Under $5,000</option>
+            <option value="5k-10k">$5,000 - $10,000</option>
+            <option value="10k-25k">$10,000 - $25,000</option>
+            <option value="25k-plus">$25,000+</option>
+            <option value="discuss">Let's discuss</option>
+          </select>
+        </div>
+        
+        <div class={styles.formGroup}>
+          <label for="message">Message *</label>
+          <textarea id="message" name="message" rows="6" required placeholder="Tell me about your project, goals, and timeline..."></textarea>
+        </div>
+        
+        <Button type="submit" size="large">{contactConfig.form.submitButton}</Button>
+      </form>
+    </div>
+
+    <div class={styles.contactInfo}>
+      <div class={styles.infoCard}>
+        <h3>{contactConfig.info.title}</h3>
+        {contactConfig.info.items.map(item => (
+          <div class={styles.contactItem}>
+            <strong>{item.label}</strong>
+            {item.type === 'email' && (
+              <a href={`mailto:${item.value}`}>{item.value}</a>
+            )}
+            {item.type === 'phone' && (
+              <a href={`tel:${item.value.replace(/\s/g, '')}`}>{item.value}</a>
+            )}
+            {item.type === 'text' && (
+              <span>{item.value}</span>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div class={styles.infoCard}>
+        <h3>{contactConfig.social.title}</h3>
+        <div class={styles.socialLinks}>
+          {contactConfig.social.links.map(link => (
+            <a href={link.url} class={styles.socialLink} target="_blank" rel="noopener noreferrer">
+              <span>{link.name}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class={styles.infoCard}>
+        <h3>{contactConfig.hours.title}</h3>
+        <div class={styles.workingHours}>
+          {contactConfig.hours.schedule.map(schedule => (
+            <div class={styles.hoursItem}>
+              <span>{schedule.days}</span>
+              <span>{schedule.hours}</span>
+            </div>
+          ))}
+        </div>
+        <p class={styles.timezone}>{contactConfig.hours.timezone}</p>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+ 

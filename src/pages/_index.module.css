@@ -1,0 +1,275 @@
+.hero {
+  margin-bottom: 2rem;
+}
+
+.heroMain {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  min-height: 60vh;
+  margin-bottom: 3rem;
+}
+
+.heroSkills {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.heroContent h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+  color: #ffffff;
+  background: #001100;
+  padding: 1rem;
+  border: 3px inset #00ff41;
+  text-shadow: 2px 2px 0px #000000;
+  image-rendering: pixelated;
+  box-shadow: 
+    inset 6px 6px 12px rgba(0, 0, 0, 0.6),
+    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+}
+
+.highlight {
+  color: #00ff41;
+  background: #330066;
+  padding: 0.2rem 0.5rem;
+  border: 2px solid #ff0080;
+}
+
+.lead {
+  font-size: 1rem;
+  color: #ffffff;
+  background: #002244;
+  padding: 0.8rem;
+  border: 2px inset #00ccff;
+  margin-bottom: 1.5rem;
+  box-shadow: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.6),
+    inset -2px -2px 4px rgba(0, 204, 255, 0.3);
+}
+
+.description {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  color: #ffffff;
+  background: #221100;
+  padding: 0.8rem;
+  border: 2px inset #ffff00;
+  box-shadow: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.6),
+    inset -2px -2px 4px rgba(255, 255, 0, 0.3);
+}
+
+.ctaButtons {
+  display: flex;
+  gap: 1rem;
+}
+
+.placeholderImage {
+  width: 240px;
+  height: 240px;
+  background: 
+    linear-gradient(45deg, #ff0080 25%, transparent 25%),
+    linear-gradient(-45deg, #ff0080 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #00ff41 75%),
+    linear-gradient(-45deg, transparent 75%, #00ff41 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  border: 4px solid #00ff41;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffff00;
+  font-size: 1rem;
+  margin: 0 auto;
+  text-shadow: 2px 2px 0px #000000;
+  image-rendering: pixelated;
+  box-shadow: 
+    inset 3px 3px 6px rgba(0, 255, 65, 0.2),
+    inset -3px -3px 6px rgba(0, 0, 0, 0.3),
+    8px 8px 16px rgba(0, 0, 0, 0.4),
+    -4px -4px 12px rgba(0, 255, 65, 0.1);
+}
+
+/* Skills are now part of hero section */
+
+.skillsBars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: flex-start;
+}
+
+.skillItem {
+  flex: 0 0 auto;
+  min-width: 150px;
+  max-width: 200px;
+}
+
+.skillHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.3rem;
+}
+
+.skillName {
+  color: #ffffff;
+  background: #004400;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #00ff41;
+  font-size: 0.8rem;
+}
+
+.skillPercentage {
+  font-size: 0.8rem;
+  color: #ffffff;
+  background: #440022;
+  padding: 0.4rem 0.6rem;
+  border: 2px inset #ff0080;
+  box-shadow: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.6),
+    inset -2px -2px 4px rgba(255, 0, 128, 0.3);
+}
+
+.skillBar {
+  height: 8px;
+  background: #001100;
+  border: 2px inset #00ff41;
+  border-radius: 0;
+  overflow: hidden;
+  image-rendering: pixelated;
+  box-shadow: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.6),
+    inset -2px -2px 4px rgba(0, 255, 65, 0.3);
+}
+
+.skillProgress {
+  height: 100%;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      #00ff41 0px,
+      #00ff41 4px,
+      #00cc33 4px,
+      #00cc33 8px
+    );
+  border-radius: 0;
+  transition: width 0.5s ease;
+  image-rendering: pixelated;
+}
+
+/* Featured Projects Section */
+.featuredProjects {
+  margin-bottom: 2rem;
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1rem;
+}
+
+.featuredProjects h2 {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  color: #ffffff;
+  background: #001100;
+  padding: 1rem;
+  border: 3px inset #00ff41;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 
+    inset 6px 6px 12px rgba(0, 0, 0, 0.6),
+    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+}
+
+/* Updated grid layout for smaller cards */
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 250px));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.noProjects {
+  text-align: center;
+  padding: 3rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.noProjects p {
+  color: #666;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.projectsCta {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .heroMain {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: center;
+    min-height: auto;
+    margin-bottom: 2rem;
+  }
+
+  .heroContent h1 {
+    font-size: 1.5rem;
+  }
+
+  .lead {
+    font-size: 0.9rem;
+  }
+
+  .description {
+    font-size: 0.8rem;
+  }
+
+  .ctaButtons {
+    justify-content: center;
+  }
+
+  .placeholderImage {
+    width: 160px;
+    height: 160px;
+  }
+
+  .skillsBars {
+    gap: 1rem;
+    justify-content: center;
+  }
+  
+  .heroSkills {
+    padding: 0 0.5rem;
+  }
+  
+  .skillItem {
+    min-width: 120px;
+    max-width: 150px;
+  }
+
+  .projectsGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    justify-content: stretch;
+  }
+  
+  .featuredProjects {
+    padding: 0 0.5rem;
+  }
+} 

@@ -1,0 +1,264 @@
+.aboutContent {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.aboutText section {
+  margin-bottom: 3rem;
+  white-space: pre-line;
+}
+
+.aboutText h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+  background: #001100;
+  padding: 1rem;
+  border: 3px inset #00ff41;
+  text-shadow: 2px 2px 0px #000000;
+  text-transform: uppercase;
+  box-shadow: 
+    inset 6px 6px 12px rgba(0, 0, 0, 0.6),
+    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+}
+
+.aboutText p , .aboutText pre {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #ffffff;
+  background: #002244;
+  padding: 1rem;
+  border: 2px inset #00ccff;
+  margin-bottom: 1.5rem;
+  box-shadow: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.6),
+    inset -2px -2px 4px rgba(0, 204, 255, 0.3);
+  white-space: pre-line
+}
+
+.passionList {
+  list-style: none;
+  padding: 0;
+}
+
+.passionList li {
+  padding: 0.5rem 0;
+  font-size: 1.1rem;
+  color: #555;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.passionList li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #0066cc;
+  font-weight: bold;
+}
+
+.aboutSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.skillsSection,
+.contactCard {
+  background: #001100;
+  padding: 2rem;
+  border-radius: 0;
+  box-shadow: 
+    inset 6px 6px 12px rgba(0, 0, 0, 0.6),
+    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+  border: 3px inset #00ff41;
+  image-rendering: pixelated;
+}
+
+.skillsSection h3,
+.contactCard h3 {
+  margin-bottom: 1.5rem;
+  color: #00ff41;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+.skillCategory {
+  margin-bottom: 1.5rem;
+}
+
+.skillCategory h4 {
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.skillsTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skillTag {
+  background-color: #f0f8ff;
+  color: #0066cc;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid #e0f0ff;
+}
+
+.contactCard {
+  text-align: center;
+}
+
+.contactCard p {
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+/* Experience section */
+.experienceSection {
+  margin-top: 2rem;
+}
+
+.experienceItem {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: #001100;
+  border-radius: 0;
+  border: 3px inset #00ff41;
+  image-rendering: pixelated;
+  box-shadow: 
+    inset 6px 6px 12px rgba(0, 0, 0, 0.6),
+    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+}
+
+.experienceItem h4 {
+  margin-bottom: 0.5rem;
+  color: #00ff41;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+.experienceDetails {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.company {
+  font-weight: 600;
+  color: #00ccff;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+.period {
+  font-size: 0.9rem;
+  color: #ffffff;
+  background: #440022;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0;
+  border: 2px inset #ff0080;
+  box-shadow: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.6),
+    inset -2px -2px 4px rgba(255, 0, 128, 0.3);
+}
+
+/* Skills grid */
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.skillItem {
+  background: #001100;
+  padding: 1rem;
+  border-radius: 0;
+  border: 2px inset #00ff41;
+  image-rendering: pixelated;
+  box-shadow: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.6),
+    inset -2px -2px 4px rgba(0, 255, 65, 0.3);
+}
+
+.skillHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.skillName {
+  font-weight: 600;
+  color: #ffffff;
+  background: #004400;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #00ff41;
+  font-size: 0.8rem;
+}
+
+.skillLevel {
+  font-size: 0.8rem;
+  color: #ffffff;
+  background: #440022;
+  padding: 0.3rem 0.5rem;
+  border: 2px inset #ff0080;
+  box-shadow: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.6),
+    inset -2px -2px 4px rgba(255, 0, 128, 0.3);
+}
+
+.skillBar {
+  height: 8px;
+  background: #001100;
+  border-radius: 0;
+  border: 2px inset #00ff41;
+  overflow: hidden;
+  image-rendering: pixelated;
+  box-shadow: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.6),
+    inset -2px -2px 4px rgba(0, 255, 65, 0.3);
+}
+
+.skillProgress {
+  height: 100%;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      #00ff41 0px,
+      #00ff41 4px,
+      #00cc33 4px,
+      #00cc33 8px
+    );
+  border-radius: 0;
+  transition: width 0.5s ease;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 768px) {
+  .aboutContent {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .skillsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .experienceDetails {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+} 

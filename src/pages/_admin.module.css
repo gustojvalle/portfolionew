@@ -1,0 +1,365 @@
+.adminActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.projectForm {
+  background: #001100;
+  border: 3px inset #00ff41;
+  border-radius: 0;
+  padding: 2rem;
+  margin: 2rem 0;
+  box-shadow: 
+    inset 6px 6px 12px rgba(0, 0, 0, 0.6),
+    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+  image-rendering: pixelated;
+}
+
+.projectForm h2 {
+  margin-bottom: 2rem;
+  color: #00ff41;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0px #000000;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.2rem;
+}
+
+.formActions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.projectsList h2 {
+  margin-bottom: 2rem;
+  color: #00ff41;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Form styles specific to admin */
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.formGroup {
+  margin-bottom: 1.5rem;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #00ccff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+.formGroup input,
+.formGroup textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 2px outset #00ff41;
+  border-radius: 0;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  font-family: 'Press Start 2P', monospace;
+  background: #000000;
+  color: #ffffff;
+  box-shadow: 
+    inset 2px 2px 4px rgba(0, 0, 0, 0.8),
+    inset -1px -1px 2px rgba(0, 255, 65, 0.3);
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+  outline: none;
+  border-color: #ff0080;
+  box-shadow: 
+    inset 2px 2px 4px rgba(0, 0, 0, 0.8),
+    inset -1px -1px 2px rgba(255, 0, 128, 0.5),
+    0 0 8px rgba(255, 0, 128, 0.3);
+}
+
+.formGroup input[type="checkbox"] {
+  width: auto;
+  margin-right: 0.5rem;
+}
+
+/* Featured projects configuration */
+.featuredConfig {
+  background: #001100;
+  border: 3px inset #00ff41;
+  border-radius: 0;
+  padding: 1.5rem;
+  box-shadow: 
+    inset 6px 6px 12px rgba(0, 0, 0, 0.6),
+    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+  image-rendering: pixelated;
+}
+
+.featuredConfig h2 {
+  color: #00ff41;
+  margin-bottom: 0.5rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+.featuredConfig p {
+  color: #ffffff;
+  margin-bottom: 1rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.configHelp {
+  background: #000000;
+  border: 2px outset #00ccff;
+  border-radius: 0;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 
+    inset 2px 2px 4px rgba(0, 0, 0, 0.8),
+    inset -1px -1px 2px rgba(0, 204, 255, 0.3);
+}
+
+.configHelp h3 {
+  color: #00ccff;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-family: 'Press Start 2P', monospace;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+.configHelp p {
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+  color: #ffffff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.projectIdSelector h3 {
+  color: #00ccff;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-family: 'Press Start 2P', monospace;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+.projectCheckboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 2px inset #00ff41;
+  border-radius: 0;
+  padding: 1rem;
+  background: #000000;
+  box-shadow: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.8),
+    inset -2px -2px 4px rgba(0, 255, 65, 0.3);
+}
+
+.projectCheckbox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.projectCheckbox:hover {
+  background: #001100;
+}
+
+.projectCheckbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #00ff41;
+}
+
+.checkboxLabel {
+  flex: 1;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+}
+
+.featuredBadge {
+  background: #ff0080;
+  color: #ffffff;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-left: 0.5rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+}
+
+.configActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-start;
+}
+
+/* Empty state styling */
+.emptyState {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: #001100;
+  border: 3px inset #00ff41;
+  border-radius: 0;
+  margin: 2rem 0;
+  box-shadow: 
+    inset 6px 6px 12px rgba(0, 0, 0, 0.6),
+    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+  image-rendering: pixelated;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  filter: sepia(100%) saturate(200%) hue-rotate(45deg);
+}
+
+.emptyState h3 {
+  color: #00ff41;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+.emptyState p {
+  color: #ffffff;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.emptyState code {
+  background: #ff0080;
+  color: #ffffff;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+}
+
+/* Project rows styling */
+.projects-table {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.project-row {
+  background: #001100;
+  border: 3px outset #00ff41;
+  border-radius: 0;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  box-shadow: 
+    3px 3px 6px rgba(0, 0, 0, 0.6),
+    inset 1px 1px 2px rgba(0, 255, 65, 0.3);
+  image-rendering: pixelated;
+}
+
+.project-info {
+  flex: 1;
+}
+
+.project-info h3 {
+  color: #00ff41;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+.project-info p {
+  color: #ffffff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.project-meta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tech-count,
+.date {
+  color: #00ccff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.featured-badge {
+  background: #ff0080;
+  color: #ffffff;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+}
+
+.project-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .adminActions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .configActions {
+    flex-direction: column;
+  }
+  
+  .project-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .project-actions {
+    align-self: flex-end;
+  }
+} 

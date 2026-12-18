@@ -1,0 +1,197 @@
+.projectSnippet {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  background: #001100;
+  border-radius: 0;
+  border: 3px inset #00ff41;
+  transition: all 0.3s ease;
+  aspect-ratio: 1 / 1;
+  image-rendering: pixelated;
+  box-shadow: inset 6px 6px 12px rgba(0, 0, 0, 0.6),
+    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+}
+
+.projectSnippet:hover {
+  border-color: #ff0080;
+  background: #002200;
+  transform: translateY(-2px);
+  box-shadow: inset 8px 8px 16px rgba(0, 0, 0, 0.7),
+    inset -4px -4px 8px rgba(255, 0, 128, 0.4), 0 0 20px rgba(255, 0, 128, 0.3);
+}
+
+.snippetContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.6rem;
+}
+
+.snippetContent h4 {
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem 0;
+  color: #00ff41;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0px #004400;
+}
+
+.snippetContent p {
+  font-size: 0.75rem;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+.snippetLinkActions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.techTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.techTag {
+  background-color: #ff0080;
+  color: #ffffff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  border: 1px solid #ffffff;
+  text-shadow: 1px 1px 0px #800040;
+}
+
+.techMore {
+  background-color: #00ccff;
+  color: #000000;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  border: 1px solid #000000;
+  text-shadow: 1px 1px 0px #0088cc;
+}
+
+.snippetActions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  height: 44px;
+}
+
+.snippetLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: #ffff00;
+  color: #000000;
+  border-radius: 0;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 1.6rem;
+  border: 2px solid #000000;
+  text-shadow: none;
+  line-height: 1;
+  text-align: center;
+  position: relative;
+  box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.3),
+    inset -1px -1px 2px rgba(0, 0, 0, 0.3), 3px 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.snippetLink:hover {
+  background: #00ff41;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.4),
+    inset -1px -1px 2px rgba(0, 0, 0, 0.4), 4px 4px 8px rgba(0, 0, 0, 0.5),
+    0 0 12px rgba(0, 255, 65, 0.4);
+}
+
+.codeLink {
+  background: #ff0080;
+  color: #ffffff;
+}
+
+.codeLink:hover {
+  background: #cc0066;
+  box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.3),
+    inset -1px -1px 2px rgba(0, 0, 0, 0.4), 4px 4px 8px rgba(0, 0, 0, 0.5),
+    0 0 12px rgba(255, 0, 128, 0.4);
+}
+
+@media (max-width: 768px) {
+  .snippetLinkActions {
+  
+  }
+
+  .projectSnippet {
+    padding: 1.2rem;
+    aspect-ratio: auto;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .snippetContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .snippetContent h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .snippetContent p {
+    font-size: 0.9rem;
+    -webkit-line-clamp: 3;
+    flex: 1;
+  }
+
+  .techTags {
+    gap: 0.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .techTag {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.7rem;
+  }
+
+  .techMore {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.7rem;
+  }
+
+  .snippetActions {
+    gap: 0.8rem;
+    justify-content: space-between;
+    height: 48px;
+  }
+
+  .snippetLink {
+    width: 48px;
+    height: 48px;
+    font-size: 1.8rem;
+    line-height: 1;
+    text-align: center;
+    position: relative;
+  }
+}

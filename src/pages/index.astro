@@ -1,0 +1,114 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
+import ProjectSnippet from "../components/ProjectSnippet.astro";
+import UnderConstruction from "../components/UnderConstruction.astro";
+import styles from "./_index.module.css";
+import { config, getFeaturedProjects } from "../lib/config";
+import { projectDB } from "../lib/database-adapter";
+
+const heroConfig = config.hero;
+const aboutConfig = config.about;
+const projectsConfig = config.projects;
+const siteInfo = config.site;
+
+// Get featured projects based on configuration
+const featuredProjects = getFeaturedProjects(projectDB);
+
+// Check if portfolio is empty
+const allProjects = projectDB.getAll();
+const portfolioIsEmpty = allProjects.length === 0;
+---
+
+<Layout title={`Home - ${siteInfo.title}`}>
+  <section class={styles.hero}>
+    <div class={styles.heroMain}>
+      <div class={styles.heroContent}>
+        <h1>
+          {heroConfig.title}<span class={styles.highlight}
+            >{heroConfig.titleHighlight}</span>
+        </h1>
+        <p class={styles.lead}>{heroConfig.subtitle}</p>
+        <p class={styles.description}>
+          {heroConfig.description}
+        </p>
+        <div class={styles.ctaButtons}>
+          <Button href={heroConfig.cta.primary.href}
+            >{heroConfig.cta.primary.text}</Button
+          >
+          <Button href={heroConfig.cta.secondary.href} variant="secondary"
+            >{heroConfig.cta.secondary.text}</Button
+          >
+        </div>
+      </div>
+      <div class="hero-image">
+        <img
+          class={styles.placeholderImage}
+          src="/portfolioface.png"
+          alt="Face of the porfolion owner"
+        />
+      </div>
+    </div>
+
+    <div class={styles.heroSkills}>
+      <div class={styles.skillsBars}>
+        {
+          aboutConfig.skills.slice(0, 6).map((skill) => (
+            <div class={styles.skillItem}>
+              <div class={styles.skillHeader}>
+                <span class={styles.skillName}>{skill.name}</span>
+                <span class={styles.skillPercentage}>{skill.level}%</span>
+              </div>
+              <div class={styles.skillBar}>
+                <div
+                  class={styles.skillProgress}
+                  style={`width: ${skill.level}%`}
+                />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class={styles.featuredProjects}>
+    {
+      portfolioIsEmpty ? (
+        <UnderConstruction
+          title="Portfolio Under Construction"
+          message="I'm currently building an amazing portfolio to showcase my work. Check back soon for some exciting projects!"
+          showAdminLink={true}
+        />
+      ) : (
+        <>
+          <h2>{projectsConfig.featured.title}</h2>
+          <div class={styles.projectsGrid}>
+            {featuredProjects.map((project: any) => (
+              <ProjectSnippet
+                title={project.title}
+                description={project.description}
+                technologies={project.technologies}
+                liveUrl={project.live_url}
+                codeUrl={project.code_url}
+              />
+            ))}
+          </div>
+          {featuredProjects.length === 0 && (
+            <div class={styles.noProjects}>
+              <p>
+                No featured projects yet. Add some projects in the admin panel!
+              </p>
+              <Button href="/admin">Go to Admin</Button>
+            </div>
+          )}
+          <div class={styles.projectsCta}>
+            <Button href="/projects" size="small">
+              View All Projects
+            </Button>
+          </div>
+        </>
+      )
+    }
+  </section>
+</Layout>

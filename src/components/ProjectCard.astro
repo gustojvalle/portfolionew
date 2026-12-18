@@ -1,0 +1,235 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  technologies: string[];
+  liveUrl?: string;
+  codeUrl?: string;
+  featured?: boolean;
+  imageAlt?: string;
+}
+
+const { title, description, technologies, liveUrl, codeUrl, featured = false, imageAlt = title } = Astro.props;
+---
+
+<div class="project-card">
+  <div class="project-image">
+    <div class="placeholder-project">{imageAlt}</div>
+  </div>
+  <div class="project-content">
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <div class="tech-stack">
+      {technologies.slice(0, 3).map((tech) => (
+        <span class="tech">{tech}</span>
+      ))}
+      {technologies.length > 3 && <span class="tech-more">+{technologies.length - 3}</span>}
+    </div>
+    <div class="project-links">
+      {liveUrl && <a href={liveUrl} class="btn btn-primary">Live Demo</a>}
+      {codeUrl && <a href={codeUrl} class="btn btn-secondary">Code</a>}
+    </div>
+  </div>
+</div>
+
+<style>
+  .project-card {
+    background: #001100;
+    border-radius: 0;
+    box-shadow: 
+      inset 6px 6px 12px rgba(0, 0, 0, 0.6),
+      inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+    border: 3px inset #00ff41;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    min-height: 450px;
+    image-rendering: pixelated;
+  }
+
+  .project-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      inset 8px 8px 16px rgba(0, 0, 0, 0.7),
+      inset -4px -4px 8px rgba(255, 0, 128, 0.4),
+      0 0 20px rgba(255, 0, 128, 0.3);
+    border-color: #ff0080;
+  }
+
+  .project-image {
+    height: 45%;
+    background: #002244;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00ccff;
+    position: relative;
+    border-bottom: 2px inset #00ff41;
+    box-shadow: 
+      inset 4px 4px 8px rgba(0, 0, 0, 0.6),
+      inset -2px -2px 4px rgba(0, 204, 255, 0.3);
+  }
+
+  .placeholder-project {
+    text-align: center;
+    padding: 1rem;
+    background: 
+      linear-gradient(45deg, #ff0080 25%, transparent 25%),
+      linear-gradient(-45deg, #ff0080 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #00ff41 75%),
+      linear-gradient(-45deg, transparent 75%, #00ff41 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    border-radius: 0;
+    margin: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(100% - 2rem);
+    color: #ffff00;
+    font-size: 1rem;
+    text-shadow: 2px 2px 0px #000000;
+    image-rendering: pixelated;
+    border: 2px solid #00ff41;
+  }
+
+  .project-content {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .project-content h3 {
+    font-size: 1.3rem;
+    margin: 0 0 0.8rem 0;
+    color: #00ff41;
+    line-height: 1.3;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 0px #000000;
+  }
+
+  .project-content p {
+    color: #ffffff;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .tech {
+    background-color: #ff0080;
+    color: #ffffff;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    border: 1px solid #ffffff;
+    text-shadow: 1px 1px 0px #800040;
+  }
+
+  .tech-more {
+    background-color: #00ccff;
+    color: #000000;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    border: 1px solid #000000;
+    text-shadow: 1px 1px 0px #0088cc;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .btn {
+    padding: 0.8rem 1.2rem;
+    text-decoration: none;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    display: inline-block;
+    font-size: 0.9rem;
+    flex: 1;
+    text-align: center;
+    text-transform: uppercase;
+    border: 3px solid #000000;
+    text-shadow: 1px 1px 0px #000000;
+    image-rendering: pixelated;
+    box-shadow: 
+      inset 2px 2px 4px rgba(255, 255, 255, 0.2),
+      inset -2px -2px 4px rgba(0, 0, 0, 0.3),
+      4px 4px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .btn-primary {
+    background-color: #00ff41;
+    color: #000000;
+    border-color: #000000;
+  }
+
+  .btn-primary:hover {
+    background-color: #00cc33;
+    transform: translateY(-3px);
+    box-shadow: 
+      inset 2px 2px 4px rgba(255, 255, 255, 0.3),
+      inset -2px -2px 4px rgba(0, 0, 0, 0.4),
+      6px 6px 12px rgba(0, 0, 0, 0.5),
+      0 0 20px rgba(0, 255, 65, 0.4);
+  }
+
+  .btn-secondary {
+    background-color: #ff0080;
+    color: #ffffff;
+    border-color: #000000;
+  }
+
+  .btn-secondary:hover {
+    background-color: #cc0066;
+    transform: translateY(-3px);
+    box-shadow: 
+      inset 2px 2px 4px rgba(255, 255, 255, 0.2),
+      inset -2px -2px 4px rgba(0, 0, 0, 0.4),
+      6px 6px 12px rgba(0, 0, 0, 0.5),
+      0 0 16px rgba(255, 0, 128, 0.4);
+  }
+
+  @media (max-width: 768px) {
+    .project-card {
+      max-width: 100%;
+      min-height: 400px;
+    }
+    
+    .project-image {
+      height: 40%;
+    }
+    
+    .project-content {
+      padding: 1.2rem;
+    }
+    
+    .project-content h3 {
+      font-size: 1.2rem;
+    }
+    
+    .btn {
+      font-size: 0.75rem;
+      padding: 0.5rem 0.8rem;
+    }
+  }
+</style> 

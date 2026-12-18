@@ -1,0 +1,223 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+---
+
+<Layout title="Device Information - Setup">
+  <div class="device-info-container">
+    <div class="device-info-card">
+      <h1>Device Authorization Setup</h1>
+      <p>Use this page to get your device information for admin access setup.</p>
+      
+      <div id="device-info" class="device-info">
+        <p>Loading device information...</p>
+      </div>
+      
+      <div class="actions">
+        <Button id="get-device-info">Get Device Info</Button>
+        <Button id="copy-info" variant="secondary" style="display: none;">Copy to Clipboard</Button>
+      </div>
+      
+      <div class="instructions">
+        <h3>Setup Instructions:</h3>
+        <ol>
+          <li>Click "Get Device Info" to generate your device fingerprint</li>
+          <li>Create a <code>.env</code> file in your project root if it doesn't exist</li>
+          <li>Copy the environment variables shown below</li>
+          <li>Add them to your <code>.env</code> file</li>
+          <li>Restart your development server</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const getInfoBtn = document.getElementById('get-device-info');
+    const copyBtn = document.getElementById('copy-info');
+    const deviceInfoDiv = document.getElementById('device-info');
+    let deviceData = null;
+    
+    getInfoBtn?.addEventListener('click', async function() {
+      try {
+        const response = await fetch('/api/auth/check-device', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ action: 'register' })
+        });
+        
+        const data = await response.json();
+        deviceData = data.deviceInfo;
+        
+        if (data.success) {
+          deviceInfoDiv.innerHTML = `
+            <div class="device-details">
+              <h3>Your Device Information:</h3>
+              <div class="info-item">
+                <label>Device Fingerprint:</label>
+                <code>${deviceData.fingerprint}</code>
+              </div>
+              <div class="info-item">
+                <label>IP Address:</label>
+                <code>${deviceData.ipAddress}</code>
+              </div>
+              <div class="info-item">
+                <label>User Agent:</label>
+                <code>${deviceData.userAgent}</code>
+              </div>
+              <div class="info-item">
+                <label>Timestamp:</label>
+                <code>${new Date(deviceData.timestamp).toLocaleString()}</code>
+              </div>
+            </div>
+            <div class="config-code">
+              <h4>Environment Variables (.env file):</h4>
+              <pre><code># Device Authorization Configuration
+AUTHORIZED_DEVICE_ID=primary-mac
+AUTHORIZED_DEVICE_NAME=Primary Mac
+AUTHORIZED_DEVICE_FINGERPRINT=${deviceData.fingerprint}
+AUTHORIZED_DEVICE_IPS=${deviceData.ipAddress}
+AUTHORIZED_DEVICE_USER_AGENT=${deviceData.userAgent.split(' ')[0]}</code></pre>
+            </div>
+          `;
+          copyBtn.style.display = 'inline-block';
+        } else {
+          deviceInfoDiv.innerHTML = `<p class="error">Error: ${data.error}</p>`;
+        }
+      } catch (error) {
+        deviceInfoDiv.innerHTML = `<p class="error">Error getting device info: ${error.message}</p>`;
+      }
+    });
+    
+         copyBtn?.addEventListener('click', function() {
+       if (deviceData) {
+         const configText = `# Device Authorization Configuration
+AUTHORIZED_DEVICE_ID=primary-mac
+AUTHORIZED_DEVICE_NAME=Primary Mac
+AUTHORIZED_DEVICE_FINGERPRINT=${deviceData.fingerprint}
+AUTHORIZED_DEVICE_IPS=${deviceData.ipAddress}
+AUTHORIZED_DEVICE_USER_AGENT=${deviceData.userAgent.split(' ')[0]}`;
+         
+         navigator.clipboard.writeText(configText).then(function() {
+           copyBtn.textContent = 'Copied!';
+           setTimeout(() => {
+             copyBtn.textContent = 'Copy to Clipboard';
+           }, 2000);
+         });
+       }
+     });
+  });
+</script>
+
+<style>
+  .device-info-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+  
+  .device-info-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .device-info-card h1 {
+    color: #333;
+    margin-bottom: 1rem;
+  }
+  
+  .device-info {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    min-height: 100px;
+  }
+  
+  .device-details {
+    margin-bottom: 1rem;
+  }
+  
+  .info-item {
+    margin-bottom: 0.5rem;
+  }
+  
+  .info-item label {
+    display: inline-block;
+    width: 150px;
+    font-weight: 600;
+    color: #555;
+  }
+  
+  .info-item code {
+    background: #e9ecef;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+  }
+  
+  .config-code {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #dee2e6;
+  }
+  
+  .config-code pre {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    border: 1px solid #dee2e6;
+  }
+  
+  .config-code code {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+  }
+  
+  .actions {
+    margin: 1rem 0;
+    display: flex;
+    gap: 1rem;
+  }
+  
+  .instructions {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: #e7f3ff;
+    border-radius: 8px;
+    border-left: 4px solid #0066cc;
+  }
+  
+  .instructions h3 {
+    color: #0066cc;
+    margin-bottom: 1rem;
+  }
+  
+  .instructions ol {
+    margin-left: 1rem;
+  }
+  
+  .instructions li {
+    margin-bottom: 0.5rem;
+  }
+  
+  .instructions code {
+    background: #fff;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+  }
+  
+  .error {
+    color: #dc3545;
+    font-weight: 600;
+  }
+</style> 

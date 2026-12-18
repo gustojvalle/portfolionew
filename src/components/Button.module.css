@@ -1,0 +1,97 @@
+.btn {
+  padding: 1rem 2rem;
+  border: 3px solid #000000;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  font-family: inherit;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  image-rendering: pixelated;
+  text-shadow: 1px 1px 0px #000000;
+  box-shadow: 
+    inset 2px 2px 4px rgba(255, 255, 255, 0.2),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.3),
+    4px 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.primary {
+  background-color: #00ff41;
+  color: #000000;
+  border-color: #000000;
+}
+
+.primary:hover {
+  background-color: #00cc33;
+  transform: translateY(-3px);
+  box-shadow: 
+    inset 2px 2px 4px rgba(255, 255, 255, 0.3),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.4),
+    6px 6px 12px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(0, 255, 65, 0.4);
+}
+
+.secondary {
+  background-color: #ff0080;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.secondary:hover {
+  background-color: #cc0066;
+  transform: translateY(-3px);
+  box-shadow: 
+    inset 2px 2px 4px rgba(255, 255, 255, 0.2),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.4),
+    6px 6px 12px rgba(0, 0, 0, 0.5),
+    0 0 16px rgba(255, 0, 128, 0.4);
+}
+
+.edit {
+  background-color: #00ccff;
+  color: #000000;
+  border-color: #000000;
+}
+
+.edit:hover {
+  background-color: #0099cc;
+  box-shadow: 
+    3px 3px 0px #006699,
+    6px 6px 0px #003366;
+}
+
+.delete {
+  background-color: #ffff00;
+  color: #000000;
+  border-color: #000000;
+}
+
+.delete:hover {
+  background-color: #cccc00;
+  box-shadow: 
+    3px 3px 0px #999900,
+    6px 6px 0px #666600;
+}
+
+.small {
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+}
+
+.large {
+  font-size: 1.4rem;
+  padding: 1.5rem 3rem;
+  width: 100%;
+}
+
+.normal {
+  padding: 0.8rem 1.5rem;
+}
+
+/* Override for link buttons */
+.btn[href] {
+  display: inline-block;
+  text-align: center;
+} 

@@ -1,0 +1,37 @@
+---
+import styles from './Button.module.css';
+
+export interface Props {
+  variant?: 'primary' | 'secondary' | 'edit' | 'delete';
+  size?: 'normal' | 'small' | 'large';
+  href?: string;
+  type?: 'button' | 'submit';
+  id?: string;
+  class?: string;
+  [key: string]: any; // For data attributes
+}
+
+const { 
+  variant = 'primary', 
+  size = 'normal', 
+  href, 
+  type = 'button',
+  id,
+  class: className = '',
+  ...attrs 
+} = Astro.props;
+
+const Element = href ? 'a' : 'button';
+const elementProps = href ? { href } : { type };
+---
+
+<Element 
+  id={id}
+  class={`${styles.btn} ${styles[variant]} ${styles[size]} ${className}`}
+  {...elementProps}
+  {...attrs}
+>
+  <slot />
+</Element>
+
+ 

@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Button from '../components/Button.astro';
+import UnderConstruction from '../components/UnderConstruction.astro';
+import { projectDB } from '../lib/database-adapter';
+import styles from './_projects.module.css';
+
+// Get all projects from database
+const projects = projectDB.getAll();
+const featuredProject = projects.find(p => p.featured);
+const regularProjects = projects.filter(p => !p.featured);
+
+// Check if portfolio is empty
+const portfolioIsEmpty = projects.length === 0;
+---
+
+<Layout title="Projects - Your Portfolio">
+  <PageHeader title="My Projects" subtitle="A collection of work I'm proud to share" />
+
+  {portfolioIsEmpty ? (
+    <UnderConstruction 
+      title="Projects Coming Soon"
+      message="I'm currently working on some exciting projects to showcase here. This space will be filled with amazing work soon!"
+      showAdminLink={true}
+    />
+  ) : (
+    <>
+      <div class="grid-auto mb-4">
+        <!-- Featured Project -->
+        {featuredProject && (
+          <ProjectCard
+            title={featuredProject.title}
+            description={featuredProject.description}
+            technologies={featuredProject.technologies}
+            liveUrl={featuredProject.live_url}
+            codeUrl={featuredProject.code_url}
+            featured={true}
+            imageAlt={`${featuredProject.title} Screenshot`}
+          />
+        )}
+
+        <!-- Regular Projects -->
+        {regularProjects.map((project) => (
+          <ProjectCard
+            title={project.title}
+            description={project.description}
+            technologies={project.technologies}
+            liveUrl={project.live_url}
+            codeUrl={project.code_url}
+            featured={false}
+            imageAlt={`${project.title} Screenshot`}
+          />
+        ))}
+      </div>
+
+      <div class={`${styles.moreProjects} card text-center`}>
+        <h2>Want to see more?</h2>
+        <p>Check out my GitHub for additional projects and contributions to open source.</p>
+        <Button href="#">Visit GitHub</Button>
+      </div>
+    </>
+  )}
+</Layout>
+
+ 

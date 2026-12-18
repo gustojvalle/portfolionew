@@ -1,0 +1,193 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Button from '../components/Button.astro';
+import { projectDB } from '../lib/database-adapter';
+import { config } from '../lib/config';
+import { isDeviceAuthorized } from '../lib/device-auth';
+import styles from './_admin.module.css';
+
+// Check authentication
+const isAuthenticated = Astro.cookies.get('admin_session')?.value === 'authenticated';
+
+if (!isAuthenticated) {
+  return Astro.redirect('/login');
+}
+
+// Check device authorization against the real incoming request.
+// (A previous version proxied this through an internal fetch to
+// /api/auth/check-device, but on Vercel that hop rewrites
+// x-forwarded-for to the function's own IP and breaks the IP check.)
+if (!isDeviceAuthorized(Astro.request)) {
+  // Clear the session and redirect
+  Astro.cookies.delete('admin_session', { path: '/' });
+  return Astro.redirect('/login?error=device-not-authorized');
+}
+
+// Get all projects from database
+const projects = projectDB.getAll();
+const stats = projectDB.getStats();
+
+// Get current featured projects configuration
+const featuredConfig = config.projects.featured;
+const currentFeaturedIds = featuredConfig.projectIds;
+---
+
+<script type="module" src="/src/scripts/admin.ts"></script>
+
+<Layout title="Admin - Portfolio Management">
+  <PageHeader title="Portfolio Admin" subtitle="Manage your portfolio projects">
+    <div class="stats">
+      <div class="stat-card">
+        <span class="stat-number">{stats.total}</span>
+        <span class="stat-label">Total Projects</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">{stats.featured}</span>
+        <span class="stat-label">Featured Projects</span>
+      </div>
+    </div>
+  </PageHeader>
+
+  <div class={`${styles.adminActions} text-center mb-3`}>
+    <Button id="add-project-btn">Add New Project</Button>
+    <Button href="/projects" variant="secondary">View Portfolio</Button>
+    <Button id="logout-btn" variant="secondary">Logout</Button>
+  </div>
+
+  <!-- Featured Projects Configuration -->
+  <div class={`${styles.featuredConfig} card mb-3`}>
+    <h2>Featured Projects Configuration</h2>
+    <p>Configure which projects appear on the home page. You can specify project IDs or let the system use projects marked as "Featured".</p>
+    
+    <div class={styles.configHelp}>
+      <h3>Current Configuration:</h3>
+      <p><strong>Max Count:</strong> {featuredConfig.maxCount} projects will be shown</p>
+      <p><strong>Fallback:</strong> {featuredConfig.fallbackToFeatured ? 'Enabled' : 'Disabled'} - Use featured flag when no IDs specified</p>
+      <p><strong>Current Featured IDs:</strong> {currentFeaturedIds.length > 0 ? currentFeaturedIds.join(', ') : 'None (using featured flag)'}</p>
+    </div>
+    
+    <div class={styles.projectIdSelector}>
+      <h3>Select Featured Projects (Optional):</h3>
+      <div class={styles.projectCheckboxes}>
+        {projects.map((project) => (
+          <label class={styles.projectCheckbox}>
+            <input 
+              type="checkbox" 
+              name="featured-projects" 
+              value={project.id}
+              data-title={project.title}
+              checked={project.id ? currentFeaturedIds.includes(project.id) : false}
+            />
+            <span class={styles.checkboxLabel}>
+              <strong>ID: {project.id}</strong> - {project.title}
+              {project.featured && <span class={styles.featuredBadge}>Featured</span>}
+            </span>
+          </label>
+        ))}
+      </div>
+    </div>
+    
+    <div class={styles.configActions}>
+      <Button id="save-featured-config">Save Featured Configuration</Button>
+      <Button id="clear-featured-config" variant="secondary">Clear Selection (Use Featured Flag)</Button>
+    </div>
+  </div>
+
+  <!-- Add/Edit Project Form -->
+  <div id="project-form" class={`${styles.projectForm} card hidden mb-3`}>
+    <h2 id="form-title">Add New Project</h2>
+    <form id="projectForm">
+      <input type="hidden" id="project-id" name="id">
+      
+      <div class={styles.formRow}>
+        <div class={styles.formGroup}>
+          <label for="title">Project Title *</label>
+          <input type="text" id="title" name="title" required>
+        </div>
+        <div class={styles.formGroup}>
+          <label for="featured">Featured Project</label>
+          <input type="checkbox" id="featured" name="featured">
+        </div>
+      </div>
+
+      <div class={styles.formGroup}>
+        <label for="description">Description *</label>
+        <textarea id="description" name="description" rows="4" required></textarea>
+      </div>
+
+      <div class={styles.formGroup}>
+        <label for="technologies">Technologies (comma-separated) *</label>
+        <input type="text" id="technologies" name="technologies" placeholder="React, TypeScript, Node.js" required>
+      </div>
+
+      <div class={styles.formRow}>
+        <div class={styles.formGroup}>
+          <label for="live_url">Live Demo URL</label>
+          <input type="url" id="live_url" name="live_url" placeholder="https://example.com">
+        </div>
+        <div class={styles.formGroup}>
+          <label for="code_url">Source Code URL</label>
+          <input type="url" id="code_url" name="code_url" placeholder="https://github.com/username/repo">
+        </div>
+      </div>
+
+      <div class={styles.formGroup}>
+        <label for="image_path">Image Path</label>
+        <input type="text" id="image_path" name="image_path" placeholder="/images/projects/project.jpg">
+      </div>
+
+      <div class={styles.formActions}>
+        <Button type="submit">Save Project</Button>
+        <Button type="button" id="cancel-btn" variant="secondary">Cancel</Button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Projects List -->
+  <div class={styles.projectsList}>
+    <h2>Current Projects</h2>
+    {projects.length === 0 ? (
+      <div class={styles.emptyState}>
+        <div class={styles.emptyIcon}>📁</div>
+        <h3>No Projects Yet</h3>
+        <p>Your portfolio is empty. Start by adding your first project!</p>
+        <p><strong>Tip:</strong> You can also seed the database with sample projects by running <code>bun run seed</code> in your terminal.</p>
+      </div>
+    ) : (
+      <div class="projects-table">
+        {projects.map((project) => (
+          <div 
+            class="project-row" 
+            data-id={project.id}
+            data-title={project.title}
+            data-description={project.description}
+            data-technologies={project.technologies.join(', ')}
+            data-live-url={project.live_url || ''}
+            data-code-url={project.code_url || ''}
+            data-image-path={project.image_path || ''}
+            data-featured={project.featured}
+          >
+            <div class="project-info">
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <div class="project-meta">
+                <span class="tech-count">{project.technologies.length} technologies</span>
+                {project.featured && <span class="featured-badge">Featured</span>}
+                <span class="date">Created: {new Date(project.created_at || '').toLocaleDateString()}</span>
+              </div>
+            </div>
+            <div class="project-actions">
+              <Button variant="edit" size="small" data-id={project.id} class="btn-edit">Edit</Button>
+              <Button variant="delete" size="small" data-id={project.id} class="btn-delete">Delete</Button>
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</Layout>
+
+
+
+ 

@@ -1,0 +1,50 @@
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #666;
+}
+
+.emptyState h3 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.moreProjects {
+  background: #001100;
+  margin-top: 2rem;
+  padding: 3rem 2rem;
+  border: 3px inset #00ff41;
+  border-radius: 0;
+  box-shadow: 
+    inset 6px 6px 12px rgba(0, 0, 0, 0.6),
+    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+  image-rendering: pixelated;
+}
+
+.moreProjects h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #00ff41;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0px #000000;
+}
+
+.moreProjects p {
+  color: #ffffff;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .projectsGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+} 

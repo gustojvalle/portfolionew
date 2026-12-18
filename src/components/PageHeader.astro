@@ -1,0 +1,44 @@
+---
+export interface Props {
+  title: string;
+  subtitle?: string;
+  centered?: boolean;
+}
+
+const { title, subtitle, centered = true } = Astro.props;
+---
+
+<div class={`page-header ${centered ? 'centered' : ''}`}>
+  <h1>{title}</h1>
+  {subtitle && <p class="lead">{subtitle}</p>}
+  <slot />
+</div>
+
+<style>
+  .page-header {
+    margin-bottom: 4rem;
+  }
+
+  .page-header.centered {
+    text-align: center;
+  }
+
+  .page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+
+  .lead {
+    font-size: 1.3rem;
+    color: #666;
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .page-header h1 {
+      font-size: 2.5rem;
+    }
+  }
+</style> 

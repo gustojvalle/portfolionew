@@ -1,0 +1,64 @@
+/* Import 8-bit style font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Global styles */
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  line-height: 1.8;
+  color: #00ff41;
+  background-color: #0a0a0a;
+  background-image: 
+    linear-gradient(90deg, #001122 50%, transparent 50%),
+    linear-gradient(#001122 50%, transparent 50%);
+  background-size: 20px 20px;
+  image-rendering: pixelated;
+  font-size: 10px;
+}
+
+/* Utility classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.mb-4 {
+  margin-bottom: 4rem;
+}
+
+.mb-3 {
+  margin-bottom: 3rem;
+}
+
+.mb-2 {
+  margin-bottom: 2rem;
+}
+
+/* Form row utility */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .container {
+    padding: 0 1rem;
+  }
+} 

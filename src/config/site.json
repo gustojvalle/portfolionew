@@ -1,0 +1,363 @@
+{
+  "site": {
+    "name": "Joao Valle",
+    "title": "Portfolio",
+    "description": "Software engineer creating amazing web experiences",
+    "url": "gustojvalle.com",
+    "author": "Joao Valle",
+    "email": "gustojvalle@gmail.com",
+    "phone": "+44 07470698517",
+    "location": "Andorra",
+    "timezone": "EST",
+    "responseTime": "Depends on the incentive to reply"
+  },
+  "navigation": {
+    "brand": "Joao Valle",
+    "links": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Projects",
+        "href": "/projects"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ]
+  },
+  "hero": {
+    "title": "Welcome to ",
+    "titleHighlight": "Joao's world",
+    "subtitle": "Software engineer",
+    "description": "Building is my passion, understanding is my hobby, and learning is how I have fun",
+    "cta": {
+      "primary": {
+        "text": "View My Work",
+        "href": "/projects"
+      },
+      "secondary": {
+        "text": "Get In Touch",
+        "href": "/contact"
+      }
+    }
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "Passionate developer with a love for clean code and great user experiences",
+    "description": "I'm a full-stack developer with expertise in modern web technologies. I love solving complex problems and creating intuitive user experiences.",
+    "skills": [
+      {
+        "name": "TypeScript",
+        "level": 90
+      },
+      {
+        "name": "python",
+        "level": 85
+      },
+      {
+        "name": "React",
+        "level": 85
+      },
+      {
+        "name": "Node.js",
+        "level": 82
+      },
+      {
+        "name": "Langgraph",
+        "level": 70
+      },
+      {
+        "name": "angular",
+        "level": 75
+      },
+      {
+        "name": "aws",
+        "level": 60
+      },
+      {
+        "name": "SQL",
+        "level": 80
+      },
+      {
+        "name": "Git",
+        "level": 90
+      }
+    ],
+    "experience": [
+      {
+        "title": "Software engineer",
+        "company": "FacultyAI",
+        "period": "JAN 2023 - PRESENT",
+        "description": "\n- Designed and implemented full-stack features by integrating\nfrontend systems (React.js, TypeScript) with backend services and\nAPIs, collaborating closely with backend and ML engineers.\n- Developed web applications that interact with machine learning\nmodels and data pipelines, ensuring reliable data flow and\nperformance across the stack.\n- Optimized application performance, scalability, and maintainability\nthrough thoughtful system design, observability, and automation.\n- Identified and resolved technical issues across frontend, backend, and\ndeployment environments, contributing to clean, testable, and\nproduction-ready code.\n- Participated in architectural discussions, code reviews, and\ntechnology evaluations to drive engineering quality and team\nstandards.\n- Contributed to hiring processes by interviewing candidates and\nassessing technical and collaboration skills.\n- Developing agentic applications and using the power of LLMs embedded into software. "
+      },
+      {
+        "title": "Software engineer",
+        "company": "Fave for fans",
+        "period": "FEB 2022 - JAN - 2023",
+        "description": "\n- Building an Ecommerce website and modifying existing code to match the needs of the business. \n- Maintaining the API and implementing new queries and endpoints when needed. \n- Planning new features and codes\n- ReactJS, Typescript, RestQL, Rust.\n- Building PoCs and working alongside the product team to advise and implement new projects for the company. \n- Implementing WEB3 tokens using the ICP.\n- Building an Ecommerce website and modifying existing code to match the needs of the business. \n- Maintaining the API and implementing new queries and endpoints when needed. \n- Planning new features and codes - ReactJS, Typescript, RestQL, Rust. \n- Building PoCs and working alongside the product team to advise and implement new projects for the company. \n- Implementing WEB3 tokens using the ICP."
+      },
+      {
+        "title": "Junior Frontend Engineer",
+        "company": "Humming bird",
+        "period": "JUN 2021 - FEB 2022",
+        "description": "- Updating and implementing React Frontend \n- React using react hooks \n- Working with GeoData and Map rendering.\n- Keeping direct contact with designers, to make sure everything components are efficiently implemented"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Let's Work Together",
+    "subtitle": "Have a project in mind? I'd love to hear about it.",
+    "form": {
+      "title": "Send me a message",
+      "fields": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Your name",
+          "required": true
+        },
+        "email": {
+          "label": "Email",
+          "placeholder": "your.email@example.com",
+          "required": true
+        },
+        "subject": {
+          "label": "Subject",
+          "placeholder": "Project subject",
+          "required": true
+        },
+        "projectType": {
+          "label": "Project Type",
+          "options": [
+            {
+              "value": "",
+              "label": "Select project type"
+            },
+            {
+              "value": "web-development",
+              "label": "Web Development"
+            },
+            {
+              "value": "mobile-app",
+              "label": "Mobile App"
+            },
+            {
+              "value": "ui-ux-design",
+              "label": "UI/UX Design"
+            },
+            {
+              "value": "consulting",
+              "label": "Consulting"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ]
+        },
+        "budget": {
+          "label": "Budget Range",
+          "options": [
+            {
+              "value": "",
+              "label": "Select budget range"
+            },
+            {
+              "value": "under-5k",
+              "label": "Under $5,000"
+            },
+            {
+              "value": "5k-10k",
+              "label": "$5,000 - $10,000"
+            },
+            {
+              "value": "10k-25k",
+              "label": "$10,000 - $25,000"
+            },
+            {
+              "value": "25k-plus",
+              "label": "$25,000+"
+            },
+            {
+              "value": "discuss",
+              "label": "Let's discuss"
+            }
+          ]
+        },
+        "message": {
+          "label": "Message",
+          "placeholder": "Tell me about your project, goals, and timeline...",
+          "required": true
+        }
+      },
+      "submitButton": "Send Message"
+    },
+    "info": {
+      "title": "Contact Information",
+      "items": [
+        {
+          "label": "Email",
+          "value": "gustojvalle@gmail.com",
+          "type": "email"
+        },
+        {
+          "label": "Phone",
+          "value": "+44 07470698517"
+        },
+        {
+          "label": "Location",
+          "value": "Andorra",
+          "type": "text"
+        },
+        {
+          "label": "Response Time",
+          "value": "Depends on the incentive or if I'm walking the dogs",
+          "type": "text"
+        }
+      ]
+    },
+    "social": {
+      "title": "Follow Me",
+      "links": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/gustojvalle"
+        },
+        {
+          "name": "LinkedIn",
+          "url": "https://linkedin.com/in/gusjvalle"
+        }
+      ]
+    },
+    "hours": {
+      "title": "Working Hours",
+      "schedule": [
+        {
+          "days": "Monday - Friday",
+          "hours": "9:00 AM - 6:00 PM"
+        },
+        {
+          "days": "Saturday",
+          "hours": "10:00 AM - 4:00 PM"
+        },
+        {
+          "days": "Sunday",
+          "hours": "Closed"
+        }
+      ],
+      "timezone": "Times shown in EST"
+    }
+  },
+  "projects": {
+    "title": "My Projects",
+    "subtitle": "A collection of work I'm proud of",
+    "featured": {
+      "title": "Featured Projects",
+      "projectIds": [
+        1,
+        2
+      ],
+      "maxCount": 3,
+      "fallbackToFeatured": true
+    },
+    "cta": {
+      "title": "Ready to start your project?",
+      "description": "Let's work together to bring your ideas to life.",
+      "button": {
+        "text": "Get In Touch",
+        "href": "/contact"
+      }
+    }
+  },
+  "admin": {
+    "title": "Portfolio Admin",
+    "subtitle": "Manage your portfolio projects",
+    "buttons": {
+      "addProject": "Add New Project",
+      "viewPortfolio": "View Portfolio",
+      "logout": "Logout"
+    },
+    "form": {
+      "title": "Project Details",
+      "fields": {
+        "name": {
+          "label": "Project Name",
+          "placeholder": "Enter project name",
+          "required": true
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Brief project description",
+          "required": true
+        },
+        "longDescription": {
+          "label": "Detailed Description",
+          "placeholder": "Detailed project description",
+          "required": false
+        },
+        "technologies": {
+          "label": "Technologies",
+          "placeholder": "React, Node.js, MongoDB",
+          "required": true
+        },
+        "githubUrl": {
+          "label": "GitHub URL",
+          "placeholder": "https://github.com/username/repo",
+          "required": false
+        },
+        "liveUrl": {
+          "label": "Live URL",
+          "placeholder": "https://yourproject.com",
+          "required": false
+        },
+        "imageUrl": {
+          "label": "Image URL",
+          "placeholder": "https://example.com/image.jpg",
+          "required": false
+        },
+        "featured": {
+          "label": "Featured Project",
+          "type": "checkbox"
+        }
+      },
+      "buttons": {
+        "save": "Save Project",
+        "cancel": "Cancel",
+        "update": "Update Project",
+        "delete": "Delete Project"
+      }
+    }
+  },
+  "login": {
+    "title": "Admin Login",
+    "subtitle": "Enter your credentials to access the admin dashboard",
+    "form": {
+      "fields": {
+        "username": {
+          "label": "Username",
+          "placeholder": "Enter your username"
+        },
+        "password": {
+          "label": "Password",
+          "placeholder": "Enter your password"
+        }
+      },
+      "button": "Login",
+      "demo": {
+        "title": "Demo Credentials:",
+        "username": "admin",
+        "password": "portfolio123"
+      },
+      "backLink": "← Back to Portfolio"
+    }
+  },
+  "footer": {
+    "copyright": "© 2024 Your Name. All rights reserved."
+  }
+}

@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Button from '../components/Button.astro';
+import styles from './about.module.css';
+import { config } from '../lib/config';
+
+const aboutConfig = config.about;
+const siteInfo = config.site;
+---
+
+<Layout title={`About - ${siteInfo.title}`}>
+  <PageHeader title={aboutConfig.title} subtitle={aboutConfig.subtitle} />
+
+  <div class={styles.aboutContent}>
+    <div class={styles.aboutText}>
+      <section>
+        <h2>My Story</h2>
+        <p>{aboutConfig.description}</p>
+        {aboutConfig.experience.length > 0 && (
+          <div class={styles.experienceSection}>
+            <h3>Experience</h3>
+            {aboutConfig.experience.map(exp => (
+              <div class={styles.experienceItem}>
+                <h4>{exp.title}</h4>
+                <div class={styles.experienceDetails}>
+                  <span class={styles.company}>{exp.company}</span>
+                  <span class={styles.period}>{exp.period}</span>
+                </div>
+                  <pre>{exp.description}</pre>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section>
+        <h2>Technical Skills</h2>
+        {aboutConfig.skills.length > 0 && (
+          <div class={styles.skillsGrid}>
+            {aboutConfig.skills.map(skill => (
+              <div class={styles.skillItem}>
+                <div class={styles.skillHeader}>
+                  <span class={styles.skillName}>{skill.name}</span>
+                  <span class={styles.skillLevel}>{skill.level}%</span>
+                </div>
+                <div class={styles.skillBar}>
+                  <div class={styles.skillProgress} style={`width: ${skill.level}%`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+
+    <div class={styles.aboutSidebar}>
+      <div class={styles.contactCard}>
+        <h3>Let's Connect</h3>
+        <p>Interested in working together or just want to say hello?</p>
+        <Button href="/contact">Get In Touch</Button>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+ 

@@ -1,0 +1,60 @@
+---
+import styles from "./ProjectSnippet.module.css";
+
+export interface Props {
+  title: string;
+  description: string;
+  technologies: string[];
+  liveUrl?: string;
+  codeUrl?: string;
+}
+
+const { title, description, technologies, liveUrl, codeUrl } = Astro.props;
+---
+
+<div class={styles.projectSnippet}>
+  <div class={styles.snippetContent}>
+    <h4>{title}</h4>
+    <p>{description}</p>
+  </div>
+  <div class={styles.snippetActions}>
+    <div class={styles.techTags}>
+      {
+        technologies
+          .slice(0, 3)
+          .map((tech) => <span class={styles.techTag}>{tech}</span>)
+      }
+      {
+        technologies.length > 3 && (
+          <span class={styles.techMore}>+{technologies.length - 3}</span>
+        )
+      }
+    </div>
+    <div class={styles.snippetLinkActions}>
+      {
+        liveUrl && (
+          <a
+            href={liveUrl}
+            class={styles.snippetLink}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>🌐</span>
+          </a>
+        )
+      }
+      {
+        codeUrl && (
+          <a
+            href={codeUrl}
+            class={`${styles.snippetLink} ${styles.codeLink}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>💻</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</div>

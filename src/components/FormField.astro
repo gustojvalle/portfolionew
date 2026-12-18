@@ -1,0 +1,68 @@
+---
+import './FormField.css';
+
+export interface Props {
+  label: string;
+  name: string;
+  type?: 'text' | 'email' | 'url' | 'password' | 'textarea' | 'select' | 'checkbox';
+  required?: boolean;
+  placeholder?: string;
+  rows?: number;
+  id?: string;
+  value?: string;
+  options?: { value: string; label: string }[];
+}
+
+const { 
+  label, 
+  name, 
+  type = 'text', 
+  required = false, 
+  placeholder, 
+  rows = 4,
+  id = name,
+  value,
+  options = []
+} = Astro.props;
+---
+
+<div class="form-group">
+  <label for={id}>{label} {required && '*'}</label>
+  
+  {type === 'textarea' ? (
+    <textarea 
+      id={id} 
+      name={name} 
+      rows={rows} 
+      required={required}
+      placeholder={placeholder}
+      value={value}
+    ></textarea>
+  ) : type === 'select' ? (
+    <select id={id} name={name} required={required}>
+      {options.map(option => (
+        <option value={option.value} selected={value === option.value}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+  ) : type === 'checkbox' ? (
+    <input 
+      type="checkbox" 
+      id={id} 
+      name={name}
+      checked={value === 'true' || value === 'on'}
+    />
+  ) : (
+    <input 
+      type={type} 
+      id={id} 
+      name={name} 
+      required={required}
+      placeholder={placeholder}
+      value={value}
+    />
+  )}
+</div>
+
+ 

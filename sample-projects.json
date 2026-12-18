@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "E-Commerce Platform",
+    "description": "A full-stack e-commerce solution built with React and Node.js. Features include user authentication, payment processing, inventory management, and admin dashboard.",
+    "technologies": ["React", "Node.js", "MongoDB", "Stripe API"],
+    "live_url": "https://example-ecommerce.com",
+    "code_url": "https://github.com/yourname/ecommerce-platform",
+    "featured": true,
+    "image_path": "/images/projects/ecommerce.jpg",
+    "created_at": "2024-01-15T10:00:00Z",
+    "updated_at": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": 2,
+    "title": "Task Management App",
+    "description": "A productivity app with drag-and-drop functionality, team collaboration, and real-time updates using WebSocket connections.",
+    "technologies": ["React", "TypeScript", "Socket.io", "Express"],
+    "live_url": "https://example-taskmanager.com",
+    "code_url": "https://github.com/yourname/task-manager",
+    "featured": false,
+    "image_path": "/images/projects/taskmanager.jpg",
+    "created_at": "2024-02-01T14:30:00Z",
+    "updated_at": "2024-02-01T14:30:00Z"
+  },
+  {
+    "id": 3,
+    "title": "Weather Dashboard",
+    "description": "A responsive weather application with location-based forecasts, interactive maps, and weather alerts using multiple APIs.",
+    "technologies": ["JavaScript", "CSS Grid", "Weather API", "Geolocation"],
+    "live_url": "https://example-weather.com",
+    "code_url": "https://github.com/yourname/weather-dashboard",
+    "featured": false,
+    "image_path": "/images/projects/weather.jpg",
+    "created_at": "2024-02-15T09:15:00Z",
+    "updated_at": "2024-02-15T09:15:00Z"
+  },
+  {
+    "id": 4,
+    "title": "Personal Portfolio",
+    "description": "A responsive portfolio website built with Astro, featuring optimized performance, dark mode, and interactive animations.",
+    "technologies": ["Astro", "TypeScript", "CSS Animations", "Responsive"],
+    "live_url": "https://yourportfolio.com",
+    "code_url": "https://github.com/yourname/portfolio",
+    "featured": false,
+    "image_path": "/images/projects/portfolio.jpg",
+    "created_at": "2024-03-01T16:45:00Z",
+    "updated_at": "2024-03-01T16:45:00Z"
+  },
+  {
+    "id": 5,
+    "title": "Blog Platform",
+    "description": "A modern blog platform with markdown support, comment system, user authentication, and SEO optimization.",
+    "technologies": ["Next.js", "Prisma", "PostgreSQL", "NextAuth"],
+    "live_url": "https://example-blog.com",
+    "code_url": "https://github.com/yourname/blog-platform",
+    "featured": false,
+    "image_path": "/images/projects/blog.jpg",
+    "created_at": "2024-03-15T11:20:00Z",
+    "updated_at": "2024-03-15T11:20:00Z"
+  },
+  {
+    "id": 6,
+    "title": "API Analytics Dashboard",
+    "description": "A comprehensive dashboard for monitoring API performance, usage statistics, and real-time error tracking with data visualization.",
+    "technologies": ["Vue.js", "D3.js", "Python", "FastAPI"],
+    "live_url": "https://example-analytics.com",
+    "code_url": "https://github.com/yourname/api-dashboard",
+    "featured": false,
+    "image_path": "/images/projects/analytics.jpg",
+    "created_at": "2024-04-01T13:10:00Z",
+    "updated_at": "2024-04-01T13:10:00Z"
+  }
+] 
