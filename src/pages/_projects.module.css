@@ -17,27 +17,27 @@
 }
 
 .moreProjects {
-  background: #001100;
+  background: var(--c-surface);
   margin-top: 2rem;
   padding: 3rem 2rem;
-  border: 3px inset #00ff41;
+  border: 3px inset var(--c-accent);
   border-radius: 0;
   box-shadow: 
     inset 6px 6px 12px rgba(0, 0, 0, 0.6),
-    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+    inset -3px -3px 6px rgba(var(--c-accent-rgb), 0.3);
   image-rendering: pixelated;
 }
 
 .moreProjects h2 {
   font-size: 2rem;
   margin-bottom: 1rem;
-  color: #00ff41;
+  color: var(--c-accent);
   text-transform: uppercase;
   text-shadow: 2px 2px 0px #000000;
 }
 
 .moreProjects p {
-  color: #ffffff;
+  color: var(--c-text);
   font-size: 1.1rem;
   margin-bottom: 2rem;
 }

@@ -205,17 +205,18 @@ class ScrollToTop {
       right: 2rem;
       width: 3rem;
       height: 3rem;
-      border-radius: 50%;
-      background: #0066cc;
-      color: white;
-      border: none;
+      border-radius: 0;
+      background: var(--c-surface);
+      color: var(--c-accent);
+      border: 3px solid var(--c-accent);
+      font-family: inherit;
       font-size: 1.2rem;
       cursor: pointer;
       opacity: 0;
       visibility: hidden;
       transition: all 0.3s ease;
       z-index: 1000;
-      box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+      box-shadow: 3px 3px 0 #000000;
     `;
 
     document.body.appendChild(this.button);

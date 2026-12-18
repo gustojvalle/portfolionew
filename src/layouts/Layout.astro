@@ -64,16 +64,16 @@ const footerConfig = config.footer;
 <style>
 
 	header {
-		background-color: #001100;
+		background-color: var(--c-surface);
 		padding: 1rem 2rem;
-		border-bottom: 3px inset #00ff41;
+		border-bottom: 3px inset var(--c-accent);
 		position: sticky;
 		top: 0;
 		z-index: 100;
 		image-rendering: pixelated;
 		box-shadow: 
 			inset 6px 6px 12px rgba(0, 0, 0, 0.6),
-			inset -3px -3px 6px rgba(0, 255, 65, 0.3),
+			inset -3px -3px 6px rgba(var(--c-accent-rgb), 0.3),
 			0 4px 8px rgba(0, 0, 0, 0.4);
 	}
 
@@ -88,7 +88,7 @@ const footerConfig = config.footer;
 	.nav-brand a {
 		font-size: 1.5rem;
 		text-decoration: none;
-		color: #00ff41;
+		color: var(--c-accent);
 		text-transform: uppercase;
 		text-shadow: 2px 2px 0px #000000;
 	}
@@ -103,7 +103,7 @@ const footerConfig = config.footer;
 
 	nav a {
 		text-decoration: none;
-		color: #ffffff;
+		color: var(--c-text);
 		padding: 0.8rem 1.2rem;
 		border-radius: 0;
 		transition: all 0.2s ease;
@@ -119,30 +119,30 @@ const footerConfig = config.footer;
 	}
 
 	nav a:hover {
-		background-color: #003366;
-		color: #00ccff;
-		border-color: #00ccff;
+		background-color: var(--c-info-surface);
+		color: var(--c-info);
+		border-color: var(--c-info);
 		transform: translateY(-2px);
 		box-shadow: 
 			inset 2px 2px 4px rgba(255, 255, 255, 0.2),
 			inset -2px -2px 4px rgba(0, 0, 0, 0.3),
 			4px 4px 8px rgba(0, 0, 0, 0.4),
-			0 0 12px rgba(0, 204, 255, 0.3);
+			0 0 12px rgba(var(--c-info-rgb), 0.15);
 	}
 
 	nav a.active {
-		background-color: #00ff41;
+		background-color: var(--c-accent);
 		color: #000000;
 		border-color: #000000;
 		box-shadow: 
 			inset 2px 2px 4px rgba(255, 255, 255, 0.3),
 			inset -2px -2px 4px rgba(0, 0, 0, 0.4),
 			4px 4px 8px rgba(0, 0, 0, 0.4),
-			0 0 16px rgba(0, 255, 65, 0.4);
+			0 0 16px rgba(var(--c-accent-rgb), 0.15);
 	}
 
 	nav a.active:hover {
-		background-color: #00cc33;
+		background-color: var(--c-accent-strong);
 		color: #000000;
 		border-color: #000000;
 		transform: translateY(-3px);
@@ -150,7 +150,7 @@ const footerConfig = config.footer;
 			inset 2px 2px 4px rgba(255, 255, 255, 0.4),
 			inset -2px -2px 4px rgba(0, 0, 0, 0.5),
 			6px 6px 12px rgba(0, 0, 0, 0.5),
-			0 0 20px rgba(0, 255, 65, 0.5);
+			0 0 20px rgba(var(--c-accent-rgb), 0.15);
 	}
 
 	main {
@@ -161,21 +161,21 @@ const footerConfig = config.footer;
 	}
 
 	footer {
-		background-color: #001100;
+		background-color: var(--c-surface);
 		text-align: center;
 		padding: 2rem;
-		border-top: 3px inset #00ff41;
+		border-top: 3px inset var(--c-accent);
 		margin-top: auto;
 		image-rendering: pixelated;
 		box-shadow: 
 			inset 6px 6px 12px rgba(0, 0, 0, 0.6),
-			inset -3px -3px 6px rgba(0, 255, 65, 0.3),
+			inset -3px -3px 6px rgba(var(--c-accent-rgb), 0.3),
 			0 -4px 8px rgba(0, 0, 0, 0.4);
 	}
 
 	footer p {
 		margin: 0;
-		color: #ffffff;
+		color: var(--c-text);
 		text-shadow: 1px 1px 0px #000000;
 	}
 

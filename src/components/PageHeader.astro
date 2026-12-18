@@ -26,12 +26,13 @@ const { title, subtitle, centered = true } = Astro.props;
   .page-header h1 {
     font-size: 3rem;
     margin-bottom: 1rem;
-    color: #333;
+    color: var(--c-accent);
+    text-shadow: 3px 3px 0 #000000;
   }
 
   .lead {
     font-size: 1.3rem;
-    color: #666;
+    color: var(--c-text-muted);
     font-weight: 300;
     margin-bottom: 2rem;
   }

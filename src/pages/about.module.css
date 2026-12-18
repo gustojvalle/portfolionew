@@ -14,29 +14,29 @@
 .aboutText h2 {
   font-size: 1.8rem;
   margin-bottom: 1.5rem;
-  color: #ffffff;
-  background: #001100;
+  color: var(--c-text);
+  background: var(--c-surface);
   padding: 1rem;
-  border: 3px inset #00ff41;
+  border: 3px inset var(--c-accent);
   text-shadow: 2px 2px 0px #000000;
   text-transform: uppercase;
   box-shadow: 
     inset 6px 6px 12px rgba(0, 0, 0, 0.6),
-    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+    inset -3px -3px 6px rgba(var(--c-accent-rgb), 0.3);
 }
 
 .aboutText p , .aboutText pre {
   font-family: 'Press Start 2P', monospace;
   font-size: 1.1rem;
   line-height: 1.8;
-  color: #ffffff;
-  background: #002244;
+  color: var(--c-text);
+  background: var(--c-info-surface);
   padding: 1rem;
-  border: 2px inset #00ccff;
+  border: 2px inset var(--c-info);
   margin-bottom: 1.5rem;
   box-shadow: 
     inset 4px 4px 8px rgba(0, 0, 0, 0.6),
-    inset -2px -2px 4px rgba(0, 204, 255, 0.3);
+    inset -2px -2px 4px rgba(var(--c-info-rgb), 0.3);
   white-space: pre-line
 }
 
@@ -69,20 +69,20 @@
 
 .skillsSection,
 .contactCard {
-  background: #001100;
+  background: var(--c-surface);
   padding: 2rem;
   border-radius: 0;
   box-shadow: 
     inset 6px 6px 12px rgba(0, 0, 0, 0.6),
-    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
-  border: 3px inset #00ff41;
+    inset -3px -3px 6px rgba(var(--c-accent-rgb), 0.3);
+  border: 3px inset var(--c-accent);
   image-rendering: pixelated;
 }
 
 .skillsSection h3,
 .contactCard h3 {
   margin-bottom: 1.5rem;
-  color: #00ff41;
+  color: var(--c-accent);
   text-transform: uppercase;
   text-shadow: 1px 1px 0px #000000;
 }
@@ -120,7 +120,7 @@
 }
 
 .contactCard p {
-  color: #ffffff;
+  color: var(--c-text);
   margin-bottom: 1.5rem;
 }
 
@@ -132,18 +132,18 @@
 .experienceItem {
   margin-bottom: 2rem;
   padding: 1.5rem;
-  background: #001100;
+  background: var(--c-surface);
   border-radius: 0;
-  border: 3px inset #00ff41;
+  border: 3px inset var(--c-accent);
   image-rendering: pixelated;
   box-shadow: 
     inset 6px 6px 12px rgba(0, 0, 0, 0.6),
-    inset -3px -3px 6px rgba(0, 255, 65, 0.3);
+    inset -3px -3px 6px rgba(var(--c-accent-rgb), 0.3);
 }
 
 .experienceItem h4 {
   margin-bottom: 0.5rem;
-  color: #00ff41;
+  color: var(--c-accent);
   text-transform: uppercase;
   text-shadow: 1px 1px 0px #000000;
 }
@@ -157,20 +157,20 @@
 
 .company {
   font-weight: 600;
-  color: #00ccff;
+  color: var(--c-info);
   text-shadow: 1px 1px 0px #000000;
 }
 
 .period {
   font-size: 0.9rem;
-  color: #ffffff;
-  background: #440022;
+  color: var(--c-text);
+  background: var(--c-secondary-surface);
   padding: 0.4rem 0.8rem;
   border-radius: 0;
-  border: 2px inset #ff0080;
+  border: 2px inset var(--c-secondary);
   box-shadow: 
     inset 4px 4px 8px rgba(0, 0, 0, 0.6),
-    inset -2px -2px 4px rgba(255, 0, 128, 0.3);
+    inset -2px -2px 4px rgba(var(--c-secondary-rgb), 0.3);
 }
 
 /* Skills grid */
@@ -182,14 +182,14 @@
 }
 
 .skillItem {
-  background: #001100;
+  background: var(--c-surface);
   padding: 1rem;
   border-radius: 0;
-  border: 2px inset #00ff41;
+  border: 2px inset var(--c-accent);
   image-rendering: pixelated;
   box-shadow: 
     inset 4px 4px 8px rgba(0, 0, 0, 0.6),
-    inset -2px -2px 4px rgba(0, 255, 65, 0.3);
+    inset -2px -2px 4px rgba(var(--c-accent-rgb), 0.3);
 }
 
 .skillHeader {
@@ -201,34 +201,34 @@
 
 .skillName {
   font-weight: 600;
-  color: #ffffff;
-  background: #004400;
+  color: var(--c-text);
+  background: var(--c-accent-surface);
   padding: 0.3rem 0.5rem;
-  border: 1px solid #00ff41;
+  border: 1px solid var(--c-accent);
   font-size: 0.8rem;
 }
 
 .skillLevel {
   font-size: 0.8rem;
-  color: #ffffff;
-  background: #440022;
+  color: var(--c-text);
+  background: var(--c-secondary-surface);
   padding: 0.3rem 0.5rem;
-  border: 2px inset #ff0080;
+  border: 2px inset var(--c-secondary);
   box-shadow: 
     inset 4px 4px 8px rgba(0, 0, 0, 0.6),
-    inset -2px -2px 4px rgba(255, 0, 128, 0.3);
+    inset -2px -2px 4px rgba(var(--c-secondary-rgb), 0.3);
 }
 
 .skillBar {
   height: 8px;
-  background: #001100;
+  background: var(--c-surface);
   border-radius: 0;
-  border: 2px inset #00ff41;
+  border: 2px inset var(--c-accent);
   overflow: hidden;
   image-rendering: pixelated;
   box-shadow: 
     inset 4px 4px 8px rgba(0, 0, 0, 0.6),
-    inset -2px -2px 4px rgba(0, 255, 65, 0.3);
+    inset -2px -2px 4px rgba(var(--c-accent-rgb), 0.3);
 }
 
 .skillProgress {
@@ -236,10 +236,10 @@
   background: 
     repeating-linear-gradient(
       90deg,
-      #00ff41 0px,
-      #00ff41 4px,
-      #00cc33 4px,
-      #00cc33 8px
+      var(--c-accent) 0px,
+      var(--c-accent) 4px,
+      var(--c-accent-strong) 4px,
+      var(--c-accent-strong) 8px
     );
   border-radius: 0;
   transition: width 0.5s ease;

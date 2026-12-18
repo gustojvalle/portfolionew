@@ -175,9 +175,9 @@ export class Utils {
    */
   static showNotification(message: string, type: NotificationType = 'info'): void {
     const colors: Record<NotificationType, string> = {
-      success: '#00ff41',
-      error: '#ff3366',
-      info: '#00d4ff',
+      success: 'var(--c-accent, #8ec59a)',
+      error: 'var(--c-danger, #d07a6e)',
+      info: 'var(--c-info, #7fb0c4)',
     };
     const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'i';
 
@@ -203,7 +203,7 @@ export class Utils {
     notice.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
     notice.title = 'Click to dismiss';
     Object.assign(notice.style, {
-      background: '#001100',
+      background: 'var(--c-surface, #161d19)',
       color: colors[type],
       border: `2px solid ${colors[type]}`,
       boxShadow: '4px 4px 0 rgba(0, 0, 0, 0.6)',

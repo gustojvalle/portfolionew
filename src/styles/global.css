@@ -1,6 +1,53 @@
 /* Import 8-bit style font */
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
+/*
+ * Colour palette: muted retro. Same 8-bit roles as before (green primary,
+ * pink secondary, blue info, yellow warning), desaturated so text is easy
+ * to read. Change a colour here and it updates across the whole site.
+ */
+:root {
+  /* backgrounds */
+  --c-bg: #0e1110;
+  --c-bg-grid: #131a17;
+  --c-surface: #161d19;
+
+  /* primary (was neon green #00ff41) */
+  --c-accent: #8ec59a;
+  --c-accent-strong: #74ad82;
+  --c-accent-surface: #1f2b23;
+  --c-accent-rgb: 142, 197, 154;
+
+  /* secondary (was hot pink #ff0080) */
+  --c-secondary: #96495f;
+  --c-secondary-strong: #7f3d50;
+  --c-secondary-deep: #5e2e3c;
+  --c-secondary-surface: #2b1c21;
+  --c-secondary-rgb: 150, 73, 95;
+
+  /* info (was electric cyan #00ccff) */
+  --c-info: #7fb0c4;
+  --c-info-strong: #6697ab;
+  --c-info-deep: #4b7282;
+  --c-info-surface: #1b2730;
+  --c-info-rgb: 127, 176, 196;
+
+  /* warning (was pure yellow #ffff00) */
+  --c-warn: #d6bd6a;
+  --c-warn-strong: #bfa654;
+  --c-warn-deep: #8f7c3f;
+  --c-warn-shadow: #5e5229;
+
+  /* extra tints */
+  --c-purple-surface: #241f2c;
+  --c-amber-surface: #2a2418;
+  --c-danger: #d07a6e;
+
+  /* text (was pure white) */
+  --c-text: #e4e6e1;
+  --c-text-muted: #aab3ab;
+}
+
 /* Global styles */
 html,
 body {
@@ -9,11 +56,11 @@ body {
   height: 100%;
   font-family: 'Press Start 2P', 'Courier New', monospace;
   line-height: 1.8;
-  color: #00ff41;
-  background-color: #0a0a0a;
+  color: var(--c-accent);
+  background-color: var(--c-bg);
   background-image: 
-    linear-gradient(90deg, #001122 50%, transparent 50%),
-    linear-gradient(#001122 50%, transparent 50%);
+    linear-gradient(90deg, var(--c-bg-grid) 50%, transparent 50%),
+    linear-gradient(var(--c-bg-grid) 50%, transparent 50%);
   background-size: 20px 20px;
   image-rendering: pixelated;
   font-size: 10px;
