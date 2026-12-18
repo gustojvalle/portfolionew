@@ -99,6 +99,15 @@ class AdminDashboard {
     if (projectIdInput) {
       projectIdInput.value = '';
     }
+
+    this.revealForm();
+  }
+
+  // The form sits below the featured-projects section, usually off-screen.
+  // Scroll it into view and focus the first field so opening it is visible.
+  private revealForm(): void {
+    this.elements.projectForm?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    Utils.getElementById<HTMLInputElement>('title')?.focus({ preventScroll: true });
   }
 
   private hideForm(): void {
@@ -170,6 +179,8 @@ class AdminDashboard {
     if (elements.live_url) elements.live_url.value = data.liveUrl;
     if (elements.code_url) elements.code_url.value = data.codeUrl;
     if (elements.image_path) elements.image_path.value = data.imagePath;
+
+    this.revealForm();
   }
 
   private async handleDeleteClick(e: Event): Promise<void> {
@@ -187,7 +198,7 @@ class AdminDashboard {
         const result = await response.json();
 
         if (result.success) {
-          Utils.showNotification('Project deleted successfully!', 'success');
+          Utils.flashNotification('Project deleted successfully!', 'success');
           // Reload the page to refresh the project list
           window.location.reload();
         } else {
@@ -223,8 +234,8 @@ class AdminDashboard {
       const result = await response.json();
 
       if (result.success) {
-        Utils.showNotification(
-          isEdit ? 'Project updated successfully!' : 'Project created successfully!', 
+        Utils.flashNotification(
+          isEdit ? 'Project updated successfully!' : 'Project created successfully!',
           'success'
         );
         

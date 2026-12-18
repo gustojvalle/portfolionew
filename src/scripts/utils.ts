@@ -170,12 +170,99 @@ export class Utils {
   }
 
   /**
-   * Show notification/toast message
+   * Show a non-blocking on-page notice (bottom-right). Click to dismiss;
+   * it also fades out on its own.
    */
-  static showNotification(message: string, type: 'success' | 'error' | 'info' = 'info'): void {
-    // Simple alert for now - can be enhanced with custom toast component
-    const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
-    alert(`${icon} ${message}`);
+  static showNotification(message: string, type: NotificationType = 'info'): void {
+    const colors: Record<NotificationType, string> = {
+      success: '#00ff41',
+      error: '#ff3366',
+      info: '#00d4ff',
+    };
+    const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'i';
+
+    let container = document.getElementById('notice-container');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'notice-container';
+      Object.assign(container.style, {
+        position: 'fixed',
+        right: '1rem',
+        bottom: '1rem',
+        zIndex: '10000',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '0.5rem',
+        maxWidth: 'min(420px, calc(100vw - 2rem))',
+      });
+      document.body.appendChild(container);
+    }
+
+    const notice = document.createElement('div');
+    notice.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    notice.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
+    notice.title = 'Click to dismiss';
+    Object.assign(notice.style, {
+      background: '#001100',
+      color: colors[type],
+      border: `2px solid ${colors[type]}`,
+      boxShadow: '4px 4px 0 rgba(0, 0, 0, 0.6)',
+      padding: '0.75rem 1rem',
+      fontFamily: 'monospace',
+      fontSize: '0.9rem',
+      lineHeight: '1.4',
+      cursor: 'pointer',
+      opacity: '0',
+      transform: 'translateY(8px)',
+      transition: 'opacity 200ms ease, transform 200ms ease',
+    });
+
+    const iconEl = document.createElement('strong');
+    iconEl.textContent = `${icon} `;
+    const textEl = document.createElement('span');
+    textEl.textContent = message; // textContent: never inject HTML
+    notice.append(iconEl, textEl);
+    container.appendChild(notice);
+
+    requestAnimationFrame(() => {
+      notice.style.opacity = '1';
+      notice.style.transform = 'translateY(0)';
+    });
+
+    const dismiss = () => {
+      notice.style.opacity = '0';
+      notice.style.transform = 'translateY(8px)';
+      setTimeout(() => notice.remove(), 200);
+    };
+    notice.addEventListener('click', dismiss);
+    setTimeout(dismiss, type === 'error' ? 7000 : 4000);
+  }
+
+  /**
+   * Queue a notice to show after the next page load (e.g. before a reload,
+   * which would otherwise wipe an on-page notice immediately).
+   */
+  static flashNotification(message: string, type: NotificationType = 'info'): void {
+    try {
+      sessionStorage.setItem(FLASH_KEY, JSON.stringify({ message, type }));
+    } catch {
+      // sessionStorage unavailable: nothing to carry over
+    }
+  }
+}
+
+type NotificationType = 'success' | 'error' | 'info';
+const FLASH_KEY = 'pending-notice';
+
+function showPendingFlash(): void {
+  try {
+    const raw = sessionStorage.getItem(FLASH_KEY);
+    if (!raw) return;
+    sessionStorage.removeItem(FLASH_KEY);
+    const { message, type } = JSON.parse(raw);
+    Utils.showNotification(String(message), type);
+  } catch {
+    // ignore malformed or unavailable storage
   }
 }
 
@@ -251,3 +338,7 @@ declare global {
 if (typeof window !== 'undefined') {
   window.PortfolioUtils = Utils;
 } 
+// Show any notice queued before the last reload/redirect.
+if (typeof document !== 'undefined') {
+  onDOMReady(showPendingFlash);
+}
