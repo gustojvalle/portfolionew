@@ -13,10 +13,10 @@ const projectsConfig = config.projects;
 const siteInfo = config.site;
 
 // Get featured projects based on configuration
-const featuredProjects = getFeaturedProjects(projectDB);
+const featuredProjects = await getFeaturedProjects(projectDB);
 
 // Check if portfolio is empty
-const allProjects = projectDB.getAll();
+const allProjects = await projectDB.getAll();
 const portfolioIsEmpty = allProjects.length === 0;
 ---
 

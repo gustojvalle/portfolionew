@@ -170,36 +170,36 @@ export const replacePlaceholders = (text: string, replacements: Record<string, s
 };
 
 // Helper to get featured projects based on configuration
-export const getFeaturedProjects = (projectDB: any) => {
+export const getFeaturedProjects = async (projectDB: any) => {
   const featuredConfig = config.projects.featured;
   const { projectIds, maxCount, fallbackToFeatured } = featuredConfig;
-  
+
   // If specific project IDs are configured, get those projects
   if (projectIds.length > 0) {
-    const projects = projectIds
-      .map(id => projectDB.getById(id))
-      .filter(project => project !== null)
+    const resolved = await Promise.all(projectIds.map((id) => projectDB.getById(id)));
+    const projects = resolved
+      .filter((project) => project !== null)
       .slice(0, maxCount);
-    
+
     // If we have enough projects from IDs, return them
     if (projects.length >= maxCount || !fallbackToFeatured) {
       return projects;
     }
-    
+
     // If we need more projects and fallback is enabled, add featured projects
     const additionalNeeded = maxCount - projects.length;
-    const featuredProjects = projectDB.getFeatured()
+    const featuredProjects = (await projectDB.getFeatured())
       .filter((project: any) => !projectIds.includes(project.id))
       .slice(0, additionalNeeded);
-    
+
     return [...projects, ...featuredProjects];
   }
-  
+
   // If no specific IDs configured, fall back to featured projects
   if (fallbackToFeatured) {
-    return projectDB.getFeatured().slice(0, maxCount);
+    return (await projectDB.getFeatured()).slice(0, maxCount);
   }
-  
+
   // If no fallback, return empty array
   return [];
 };

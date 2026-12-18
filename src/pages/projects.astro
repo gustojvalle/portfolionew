@@ -8,7 +8,7 @@ import { projectDB } from '../lib/database-adapter';
 import styles from './_projects.module.css';
 
 // Get all projects from database
-const projects = projectDB.getAll();
+const projects = await projectDB.getAll();
 const featuredProject = projects.find(p => p.featured);
 const regularProjects = projects.filter(p => !p.featured);
 

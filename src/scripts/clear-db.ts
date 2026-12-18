@@ -1,10 +1,10 @@
-import { projectDB } from '../lib/database.js';
+import { projectDB } from '../lib/database-adapter.js';
 
 console.log('🗑️  Clearing database...');
 
 try {
   // Get all projects
-  const allProjects = projectDB.getAll();
+  const allProjects = await projectDB.getAll();
   
   if (allProjects.length === 0) {
     console.log('✅ Database is already empty');
@@ -14,12 +14,12 @@ try {
   // Clear all projects
   for (const project of allProjects) {
     if (project.id) {
-      projectDB.delete(project.id);
+      await projectDB.delete(project.id);
     }
   }
   
   // Show stats
-  const stats = projectDB.getStats();
+  const stats = await projectDB.getStats();
   console.log(`📊 Database cleared:`);
   console.log(`   Total projects: ${stats.total}`);
   console.log(`   Featured projects: ${stats.featured}`);

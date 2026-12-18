@@ -25,8 +25,8 @@ if (!isDeviceAuthorized(Astro.request)) {
 }
 
 // Get all projects from database
-const projects = projectDB.getAll();
-const stats = projectDB.getStats();
+const projects = await projectDB.getAll();
+const stats = await projectDB.getStats();
 
 // Get current featured projects configuration
 const featuredConfig = config.projects.featured;

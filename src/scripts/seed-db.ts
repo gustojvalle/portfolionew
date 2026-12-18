@@ -1,4 +1,4 @@
-import { projectDB } from '../lib/database.js';
+import { projectDB } from '../lib/database-adapter.js';
 
 const sampleProjects = [
   {
@@ -63,22 +63,22 @@ export async function seedDatabase() {
   try {
     // Clear existing projects (optional - remove this if you want to keep existing data)
     console.log('📝 Clearing existing projects...');
-    const existingProjects = projectDB.getAll();
+    const existingProjects = await projectDB.getAll();
     for (const project of existingProjects) {
       if (project.id) {
-        projectDB.delete(project.id);
+        await projectDB.delete(project.id);
       }
     }
 
     // Insert sample projects
     console.log('➕ Adding sample projects...');
     for (const project of sampleProjects) {
-      const projectId = projectDB.create(project);
+      const projectId = await projectDB.create(project);
       console.log(`✅ Created project: ${project.title} (ID: ${projectId})`);
     }
 
     // Show stats
-    const stats = projectDB.getStats();
+    const stats = await projectDB.getStats();
     console.log(`\n📊 Database Stats:`);
     console.log(`   Total projects: ${stats.total}`);
     console.log(`   Featured projects: ${stats.featured}`);

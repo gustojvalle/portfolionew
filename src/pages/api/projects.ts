@@ -17,7 +17,7 @@ export const GET: APIRoute = async ({ cookies }) => {
   }
 
   try {
-    const projects = projectDB.getAll();
+    const projects = await projectDB.getAll();
     return new Response(JSON.stringify({ success: true, projects }), {
       status: 200,
       headers: { 'Content-Type': 'application/json' }
@@ -69,7 +69,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       image_path: data.image_path || null
     };
 
-    const projectId = projectDB.create(projectData);
+    const projectId = await projectDB.create(projectData);
 
     return new Response(JSON.stringify({ 
       success: true, 
@@ -124,7 +124,7 @@ export const PUT: APIRoute = async ({ request, cookies }) => {
       image_path: data.image_path || null
     };
 
-    const success = projectDB.update(parseInt(data.id), projectData);
+    const success = await projectDB.update(parseInt(data.id), projectData);
 
     if (success) {
       return new Response(JSON.stringify({ 
@@ -170,7 +170,7 @@ export const DELETE: APIRoute = async ({ request, cookies }) => {
       });
     }
 
-    const success = projectDB.delete(parseInt(projectId));
+    const success = await projectDB.delete(parseInt(projectId));
 
     if (success) {
       return new Response(JSON.stringify({ 
